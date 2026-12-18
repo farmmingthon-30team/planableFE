@@ -89,7 +89,11 @@ export const api = {
     post('/plans/revise', { input, option_id: optionId, message, commands }),
   checkItem: (itemText, input, purposeText = '') =>
     post('/eligibility/check', { item_text: itemText, purpose_text: purposeText, profile: profileOf(input) }),
-  report: (input, optionId) => post('/report', { input, option_id: optionId }),
+  // BE는 option_kind·ratio로 받고 sections를 객체로 준다 → 화면이 쓰는 모양(명세 B7)으로 바꿈
+  report: async (input, option) => {
+    const res = await post('/report', { input, option_id: option.id, option_kind: option.kind, ratio: option.ratio ?? null });
+    return USE_MOCK ? res : { ...res, data: toReport(res.data, (await api.options()).data) };
+  },
   explain: (scope, options) => post('/explain', { scope, option_ids: options.map((o) => o.id), options }),
 };
 
@@ -104,6 +108,33 @@ function byBenefit(d, benefits) {
   });
   const total = { budget_krw: by.reduce((s, x, i) => s + (x.rows.find((r) => r.ratio === benefits[i].ratio)?.budget_krw ?? 0), 0) };
   return { by_benefit: by, total };
+}
+
+function toReport(d, meta) {
+  const s = d.sections, t = s.transfer, b = d.budget_table;
+  const label = (list, c) => list?.find((x) => x.code === c)?.label ?? c;
+  const notice = [s.checks?.pilot_notice, '인쇄 후 빈칸을 작성해 주세요.'].filter(Boolean).join('\n');
+  if (!(t?.ratio > 0)) return { status: 'no_budget', notice };
+  const p = s.profile;
+  const services = s.benefits.map((x) => `${x.type_label} ${x.tier ? `${x.tier}구간` : '구간 모름'} · 월 ${t.ratio}% 전환 가정`
+    + (x.type === 'activity_support' && t.care_hours_lost_text ? `\n활동지원 약 ${t.care_hours_lost_text} 감소` : '')).join('\n');
+  const checks = [...(s.checks?.assumptions ?? []), ...(s.checks?.unconfirmed_prices?.length ? [`가격 확인 필요: ${s.checks.unconfirmed_prices.join(', ')}`] : [])];
+  return {
+    title: '개인예산 이용계획서', is_draft: true, notice,
+    sections: [
+      { no: 1, title: '기본 정보', fields: [{ label: '이름', value: null, write_by_hand: true },
+        { label: '장애 유형 및 정도', value: `${p.disability_types.map((c) => label(meta.disability_types, c)).join(', ')} / ${label(meta.severities, p.severity)}`, draft: true }] },
+      { no: 2, title: '지원인 및 가족', fields: [{ label: '지원인 · 가족', value: null, write_by_hand: true }] },
+      { no: 3, title: '현재 이용 중인 서비스', fields: [{ label: null, value: services }] },
+      { no: 4, title: '필요한 도움', fields: [{ label: null, value: s.needs.map((n, i) => `${i + 1}순위 ${n.label}${n.covered ? '' : ' (이번 계획에 못 담음)'}`).join('\n') }] },
+      { no: 5, title: '개인예산으로 이용할 서비스', fields: [{ label: null, value: b.items.map((i) => i.label).join(', ') },
+        ...(checks.length ? [{ label: '확인할 점', value: checks.join('\n') }] : [])] },
+    ],
+    budget_table: { period_months: t.months?.length || 6, rows: b.items.map((i) => ({ service: i.service, label: i.label, amount_krw: i.six_month_krw })),
+      total_krw: b.six_month_total_krw, budget_total_krw: t.transfer_total_krw },
+    summary: { balance_end_krw: t.carryover_end_krw },
+    entered_by: p.entered_by, sources: s.checks?.sources ?? [],
+  };
 }
 
 function cached(fn) {

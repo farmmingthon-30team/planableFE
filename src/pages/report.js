@@ -27,7 +27,7 @@ export default {
     });
     v.footer.querySelector('[data-act=print]').addEventListener('click', () => window.print());
 
-    const d = await withLoad(v.sheet, '계획서를 만들고 있어요', async () => (await api.report(planInput(), o.id)).data);
+    const d = await withLoad(v.sheet, '계획서를 만들고 있어요', async () => (await api.report(planInput(), o)).data);
     if (d.status === 'no_budget') {
       v.sheet.innerHTML = `<h2 class="title">개인예산 이용계획서</h2>
         <div class="callout base"><p><strong>기존 급여를 그대로 쓰는 쪽을 골랐어요</strong></p><p>${esc(d.notice ?? '')}</p></div>`;
