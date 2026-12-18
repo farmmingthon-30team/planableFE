@@ -12,7 +12,7 @@ export default {
     const v = screen(root, {
       back: false,
       progress: null,
-      bubble: '안녕하세요, 귀담이예요.\n개인예산 계획을 함께 세워봐요!.',
+      bubble: '안녕하세요, 귀담이예요.\n개인예산 계획을 함께 세워봐요!',
       mascot: 'GREETING',
       body: `
         <h2 class="title">누가 입력하시나요?</h2>
