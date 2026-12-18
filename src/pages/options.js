@@ -65,7 +65,7 @@ export default {
       v?.cleanup();
       v = screen(root, {
         progress: PROGRESS,
-        bubble: '계획을 비교하고 있어요.', mascot: 'QUESTION',
+        bubble: '계획을 비교하고 있어요.', mascot: 'COMPARING',
         body: '', footer: navBtns('선택한 계획 보기', { nextDisabled: true }),
       });
       v.footer.addEventListener('click', (e) => {
