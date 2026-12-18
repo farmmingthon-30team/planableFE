@@ -124,16 +124,18 @@ export default {
       if (act === 'next') go('/info/needs');
       if (act === 'voice') {
         const btn = e.target.closest('[data-act]');
-        btn.textContent = '듣고 있어요…';
-        listen({
+        btn.textContent = '듣고 있어요… (다시 누르면 멈춤)';
+        const h = listen({
           onEnd: (t) => {
             btn.textContent = '🎙 말로 답하기';
+            btn.onclick = null;
             const m = t.match(/(20|15|10|0)\s*(%|퍼센트|프로)/) ?? t.match(/(영|공)\s*(%|퍼센트|프로)/);
             if (/추천/.test(t)) setRatio('rec');
             else if (m) setRatio(/[영공]/.test(m[1]) ? 0 : Number(m[1]));
           },
           onError: (msg) => { btn.textContent = '🎙 말로 답하기'; alert(msg); },
         });
+        btn.onclick = (ev) => { ev.stopPropagation(); h?.stop(); };
       }
     });
     return v.cleanup;
