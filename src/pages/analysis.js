@@ -6,10 +6,16 @@ import { esc } from '../format.js';
 import { DOMAINS, domainLabel } from '../constants.js';
 import { gridRadio, syncOn, navBtns } from '../components/choice.js';
 
+// evidence: 서버는 문자열("수영"), mock은 {text,start,end}. store에는 받은 그대로 둠(BE NeedIn.evidence는 String)
+const evText = (n) => (typeof n.evidence === 'string' ? n.evidence : n.evidence?.text) || '';
+
 // 쓰신 말에서 evidence 부분에 밑줄
 function highlight(text, needs) {
-  const spans = needs.filter((n) => n.evidence && n.evidence.end > n.evidence.start)
-    .map((n) => [n.evidence.start, n.evidence.end]).sort((a, b) => a[0] - b[0]);
+  const spans = needs.map((n) => {
+    if (n.evidence?.end > n.evidence?.start) return [n.evidence.start, n.evidence.end];
+    const t = evText(n), at = t ? text.indexOf(t) : -1;
+    return at < 0 ? null : [at, at + t.length];
+  }).filter(Boolean).sort((a, b) => a[0] - b[0]);
   let out = ''; let i = 0;
   for (const [s, e] of spans) {
     if (s < i) continue;
@@ -50,7 +56,7 @@ export default {
           <li><label class="check-card">
             <input type="checkbox" data-need="${esc(n.id)}" ${n.confirmed ? 'checked' : ''}>
             <span><strong>${esc(domainLabel(n.domain))} · ${esc(n.label)}</strong>
-            ${n.evidence?.text ? `<small>“${esc(n.evidence.text)}”</small>` : ''}</span></label></li>`).join('')}
+            ${evText(n) ? `<small>“${esc(evText(n))}”</small>` : ''}</span></label></li>`).join('')}
         </ul>
         ${DOMAINS.some((d) => !used.has(d.code)) ? `<p class="field-label"><strong>지원 항목 추가</strong></p>
           <div class="chips">${DOMAINS.filter((d) => !used.has(d.code)).map((d) =>
