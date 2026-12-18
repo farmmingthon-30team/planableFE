@@ -16,7 +16,7 @@ export default {
   async render(root) {
     const v = screen(root, {
       progress: PROGRESS_INFO(2),
-      bubble: '한 달에 꼭 필요한 활동지원은\n몇 시간인가요?', mascot: 'GREETING',
+      bubble: '한 달에 꼭 필요한 활동지원은\n몇 시간인가요?', mascot: 'CALCULATING',
       body: '', footer: footerBtns({ voice: false }),
     });
     const preview = get().result.preview?.by_benefit
