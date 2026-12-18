@@ -23,7 +23,7 @@ export const selectedOption = () => {
 export const hasActivity = () => get().input.benefits.some((b) => b.type === 'activity_support');
 
 // 「개인예산으로 구입할 수 있는 품목 확인」 (B3·B4 공통)
-const VERDICT = { allowed: '살 수 있어요', conditional: '담당자 확인 필요', forbidden: '살 수 없어요' };
+const VERDICT = { allowed: '살 수 있어요', conditional: '담당자 확인 필요', review_required: '담당자 확인 필요', forbidden: '살 수 없어요' };
 export const itemCheckForm = (placeholder) => `
   <form class="row" data-check>
     <label class="sr-only" for="chkItem">물건 이름</label>
@@ -42,8 +42,8 @@ export function bindItemCheck(root) {
     out.innerHTML = loading('비슷한 사례를 찾고 있어요');
     try {
       const { data } = await api.checkItem(q, get().input);
-      out.innerHTML = `<div class="verdict ${esc(data.verdict)}"><p><strong>${esc(data.item)} · ${VERDICT[data.verdict] ?? ''}</strong></p>
-        <p>${esc(data.message)}</p>${data.rule?.source?.title ? `<p class="src">근거: ${esc(data.rule.source.title)}</p>` : ''}
+      out.innerHTML = `<div class="verdict ${esc(data.verdict)}"><p><strong>${esc(q)} · ${VERDICT[data.verdict] ?? ''}</strong></p>
+        <p>${esc(data.message)}</p>${data.sources?.[0]?.title ? `<p class="src">근거: ${esc(data.sources[0].title)}</p>` : ''}
         <p class="small muted">마지막 결정은 지원위원회가 해요.</p></div>`;
     } catch (err) { out.innerHTML = errorBox(err); }
   });

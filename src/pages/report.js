@@ -51,7 +51,7 @@ export default {
         </div>
         <p class="hint">매월 남은 예산을 이월해 계산했습니다. 마지막 달의 잔액은 환급 예정액이 아닙니다.</p>
       </section>
-      ${d.sources?.length ? `<p class="src">근거: ${d.sources.map(esc).join(' · ')}</p>` : ''}
+      ${d.sources?.length ? `<p class="src">근거: ${d.sources.map((s) => esc(s.title ?? s)).join(' · ')}</p>` : ''}
       <p class="small muted">입력: ${d.entered_by === 'supporter' ? '가족 또는 지원자' : '본인'}</p>`;
     return v.cleanup;
   },

@@ -157,7 +157,7 @@ export default {
 
       // 마스코트 설명 (P2): 늦거나 실패하면 기본 문구 그대로
       if (get().ui.aiAvailable) {
-        api.explain('options_summary', opts).then(({ data: ex }) => { if (ex.text && h1.isConnected) h1.textContent = ex.text; }).catch(() => {});
+        api.explain(get().input, opts[0]?.kind).then(({ data: ex }) => { if (ex.summary && h1.isConnected) h1.textContent = ex.summary; }).catch(() => {});
       }
     };
 

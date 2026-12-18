@@ -18,7 +18,7 @@ function voicePick(v, items, name, multi) {
     onEnd: (text) => {
       btn.textContent = '🎙 말로 답하기';
       btn.onclick = null;
-      const hits = items.filter((it) => text.replace(/\s/g, '').includes(it.label.replace(/\s|장애$/g, '')));
+      const hits = items.filter((it) => text.replace(/\s/g, '').includes(it.label.replace(/\s|\([^)]*\)|장애$/g, '')));
       hits.slice(0, multi ? 9 : 1).forEach((it) => {
         const i = v.sheet.querySelector(`input[name=${name}][value="${it.value}"]`);
         if (i) i.checked = true;

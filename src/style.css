@@ -316,7 +316,7 @@ summary { cursor: pointer; font-size: .85rem; font-weight: 700; color: var(--gre
 .verdict { border-radius: 12px; padding: 12px 14px; margin: 10px 0; border-left: 5px solid; }
 .verdict p { margin: 2px 0; }
 .verdict.allowed { background: var(--green-soft); border-color: var(--green); }
-.verdict.conditional { background: var(--peach); border-color: var(--brown); }
+.verdict.conditional, .verdict.review_required { background: var(--peach); border-color: var(--brown); }
 .verdict.forbidden { background: #fbe9e7; border-color: var(--danger); }
 
 /* 세부 계획 */
