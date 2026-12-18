@@ -127,22 +127,9 @@ export default {
         <section class="item">
           <h3>🛒 사고 싶은 물건이 있나요?</h3>
           ${itemCheckForm('예: 태블릿, 수영장, 에어컨')}
-        </section>
-        ${hearing ? `<section class="item"><button class="link-row" data-act="glossary" aria-expanded="false">어려운 말 풀이 · 수어로 보기</button><div id="gloss" aria-live="polite"></div></section>` : ''}`;
+        </section>`;
       bindItemCheck(v.sheet);
       v.sheet.querySelector('[data-act=copay]').addEventListener('click', copayView);
-      v.sheet.querySelector('[data-act=glossary]')?.addEventListener('click', async (e) => {
-        const box = v.sheet.querySelector('#gloss');
-        const btn = e.currentTarget;
-        if (btn.getAttribute('aria-expanded') === 'true') { box.innerHTML = ''; btn.setAttribute('aria-expanded', 'false'); return; }
-        btn.setAttribute('aria-expanded', 'true');
-        box.innerHTML = loading();
-        try {
-          const { data: g } = await api.glossary(['개인예산', '정산', '이월']);
-          box.innerHTML = g.terms.map((t) => `<div class="place"><p><strong>${esc(t.term)}</strong></p><p>${esc(t.plain)}</p>
-            ${t.sign_video_url ? `<p><a href="${esc(t.sign_video_url)}" target="_blank" rel="noopener">수어 영상 보기</a></p>` : '<p class="small muted">수어 영상 준비 중</p>'}</div>`).join('');
-        } catch (err) { box.innerHTML = errorBox(err); }
-      });
     };
 
     await mainView();
