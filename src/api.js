@@ -75,10 +75,16 @@ export const api = {
     }), (d) => byBenefit(d, benefits))),
   parseNeeds: ({ engine, text, input, inputMode, base = null }) =>
     post('/needs/parse', { engine, text, profile: profileOf(input), input_mode: inputMode, base }),
-  planOptions: (input) => post('/plans/options', { input }),
-  planDetail: (input, optionId) => post('/plans/detail', { input, option_id: optionId }),
+  planOptions: (input) => map(post('/plans/options', { input }), (d) => ({
+    ...d, recommended_ratios: input.benefits.map((b) => ({ type: b.type, ratio: b.ratio ?? d.recommended_ratio })),
+  })),
+  planDetail: (input, option) => map(post('/plans/detail', { input, option_id: option.id, option_kind: option.kind }), (d) => ({
+    ...d, items: d.items.map((it) => ({ ...it, resources: it.resources.map((r) => ({ ...r, type: r.resource_type })) })),
+  })),
   simulateRatios: (input, optionKind, targetBenefit) =>
-    post('/simulate/ratios', { input, option_kind: optionKind, target_benefit: targetBenefit, ratios: RATIOS }),
+    map(post('/simulate/ratios', { input, option_kind: optionKind, target_benefit: targetBenefit, ratios: RATIOS }), (d) => ({
+      ...d, rows: d.rows.map((r) => ({ ...r, meets_min_care: r.feasible })),
+    })),
   revise: (input, optionId, { message = null, commands = null }) =>
     post('/plans/revise', { input, option_id: optionId, message, commands }),
   checkItem: (itemText, input, purposeText = '') =>
