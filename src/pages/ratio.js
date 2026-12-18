@@ -135,7 +135,7 @@ export default {
           },
           onError: (msg) => { btn.textContent = '🎙 말로 답하기'; alert(msg); },
         });
-        btn.onclick = (ev) => { ev.stopPropagation(); h?.stop(); };
+        if (h) btn.onclick = (ev) => { ev.stopPropagation(); h.stop(); };
       }
     });
     return v.cleanup;

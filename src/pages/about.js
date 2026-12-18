@@ -5,7 +5,7 @@ import { get, update } from '../store.js';
 import { go } from '../main.js';
 import { esc } from '../format.js';
 import { gridRadio, radioList, chips, syncOn, footerBtns } from '../components/choice.js';
-import { listen } from '../speech.js';
+import { listen, canListen } from '../speech.js';
 import { loading, errorBox } from '../components/ui.js';
 
 const prog = (n) => ({ label: `나에 대해 · 질문 ${n}/4`, stage: 0, sub: n / 4 });
@@ -28,7 +28,7 @@ function voicePick(v, items, name, multi) {
     },
     onError: (msg) => { btn.textContent = '🎙 말로 답하기'; alert(msg); },
   });
-  btn.onclick = (e) => { e.stopPropagation(); h?.stop(); };
+  if (h) btn.onclick = (e) => { e.stopPropagation(); h.stop(); };
 }
 
 // 질문 화면 하나를 만드는 공통 함수
@@ -36,7 +36,7 @@ function question({ n, bubble, mascot, draw, read, valid, next, voice }) {
   return {
     title: `질문 ${n}`,
     async render(root) {
-      const v = screen(root, { progress: prog(n), bubble, mascot, body: loading(), footer: footerBtns({ voice: !!voice }) });
+      const v = screen(root, { progress: prog(n), bubble, mascot, body: loading(), footer: footerBtns({ voice: !!voice && canListen }) });
       let ctx;
       try { ctx = await draw(); } catch (e) { v.sheet.innerHTML = errorBox(e); return v.cleanup; }
       v.sheet.innerHTML = ctx.html;

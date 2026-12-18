@@ -6,7 +6,7 @@
 // └ 하단 버튼 (고정)
 import { esc } from './format.js';
 import { get, update } from './store.js';
-import { speak, stopSpeaking } from './speech.js';
+import { speak, stopSpeaking, stopListening } from './speech.js';
 import { mountMascot } from './mascot.js';
 
 export const STAGES = ['정보 입력', '분석', '선택지', '세부 계획', '시뮬레이션', '최종 결정'];
@@ -85,6 +85,6 @@ export function screen(root, o) {
   return {
     sheet: root.querySelector('.sheet'),
     footer: root.querySelector('.footer'),
-    cleanup: stopSpeaking,
+    cleanup: () => { stopSpeaking(); stopListening(); },
   };
 }

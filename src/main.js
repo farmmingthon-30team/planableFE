@@ -52,7 +52,7 @@ async function render() {
   cleanup = null;
   app.innerHTML = '';
   const done = (await page.render(app)) ?? null;
-  if (n !== seq) return;
+  if (n !== seq) { done?.(); return; }
   cleanup = done;
   document.title = `${page.title ?? '플랜에이블'} - 플랜에이블`;
 
