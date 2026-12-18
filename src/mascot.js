@@ -5,7 +5,9 @@ import lottie from 'lottie-web/build/player/lottie_light';
 
 const FALLBACK = 'ASK';
 // public/mascot/에 실제로 있는 파일. 새 상태 파일을 넣으면 여기에 추가 (없는 파일을 요청해 콘솔 404가 나지 않게)
-const AVAILABLE = new Set(['ASK']);
+const AVAILABLE = new Set(['ASK', 'WELCOME', 'SELECT', 'CONFIRM', 'GUIDE', 'MIC_READY', 'LISTENING', 'UNCERTAIN', 'CALCULATING', 'COMPARING', 'SUCCESS']);
+// 화면에서 쓰는 표정 이름 → 파일 이름
+const NAMES = { GREETING: 'WELCOME', QUESTION: 'ASK', CHECK: 'CONFIRM', NEXT: 'GUIDE', EXCITED: 'MIC_READY', WORRIED: 'UNCERTAIN', CELEBRATE: 'SUCCESS' };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cache = new Map();
 const live = new Map(); // 불러온 JSON → 재생 중인 div
@@ -18,6 +20,7 @@ async function load(state) {
 }
 
 export async function mountMascot(el, state = FALLBACK) {
+  state = NAMES[state] ?? state;
   if (!AVAILABLE.has(state)) state = FALLBACK;
   el.setAttribute('aria-hidden', 'true'); // 장식. 안내는 말풍선 글로 전달
   const data = await load(state);
