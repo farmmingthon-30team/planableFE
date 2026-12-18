@@ -16,7 +16,6 @@ npm run dev        # http://localhost:5173
 | #/info/benefit | A5 활동지원 구간 | 1/6 정보 입력 · 질문 1/3 |
 | #/info/ratio | A6 옮길 비율 (budget/preview) | 질문 2/3 |
 | #/info/needs | A7 글로 쓰기 / A8 듣고 있어요 (needs/parse) | 질문 3/3 |
-| #/info/pick | A9 직접 고르기 | 직접 고르기 |
 | #/result/analysis | B1 이렇게 이해했어요 | 2/6 분석 |
 | #/result/options | B2 어떤 계획을 고를까요? (plans/options) | 3/6 선택지 |
 | #/result/detail | B3 무엇을, 어디서, 얼마에 (plans/detail) | 4/6 세부 계획 |

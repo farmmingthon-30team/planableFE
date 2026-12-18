@@ -17,6 +17,7 @@ function voicePick(v, items, name, multi) {
   const h = listen({
     onEnd: (text) => {
       btn.textContent = '🎙 말로 답하기';
+      btn.onclick = null;
       const hits = items.filter((it) => text.replace(/\s/g, '').includes(it.label.replace(/\s|장애$/g, '')));
       hits.slice(0, multi ? 9 : 1).forEach((it) => {
         const i = v.sheet.querySelector(`input[name=${name}][value="${it.value}"]`);
@@ -27,7 +28,7 @@ function voicePick(v, items, name, multi) {
     },
     onError: (msg) => { btn.textContent = '🎙 말로 답하기'; alert(msg); },
   });
-  btn.onclick = () => h?.stop();
+  btn.onclick = (e) => { e.stopPropagation(); h?.stop(); };
 }
 
 // 질문 화면 하나를 만드는 공통 함수

@@ -16,7 +16,7 @@ export default {
   guard: () => (!get().input.benefits.length ? '/info/benefit' : null),
   async render(root) {
     const v = screen(root, {
-      progress: PROGRESS_INFO(1),
+      progress: { ...PROGRESS_INFO(1), label: '1 / 6 정보 입력 · 바우처 확인' },
       bubble: '받는 바우처가\n이렇게 맞나요?', mascot: 'QUESTION',
       body: '', footer: footerBtns({ voice: false }),
     });

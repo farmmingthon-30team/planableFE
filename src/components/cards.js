@@ -55,7 +55,7 @@ export function ratioRow(r, { selected, maxLost, hourly, needMin, baseMinutes, n
     </label>
     <div class="facts">${fact('월 개인예산', krw(r.budget_krw))}</div>
     ${!hourly ? `<div class="facts">${fact('유지되는 이용 금액', `월 ${krw(r.remaining_krw)}`)}</div>`
-      : r.ratio === 0 ? `<div class="facts">${fact(`유지되는 ${name} 시간`, `<span class="loss">약 ${minutes(baseMinutes ?? r.remaining_minutes)}</span>`)}</div>
+      : r.ratio === 0 ? `${(baseMinutes ?? r.remaining_minutes) == null ? '' : `<div class="facts">${fact(`유지되는 ${name} 시간`, `<span class="loss">약 ${minutes(baseMinutes ?? r.remaining_minutes)}</span>`)}</div>`}
         <p class="desc">${esc(name)} 급여를 전액 유지하고 다른 지원을 알아볼 수 있습니다.</p>`
       : `${meter(`줄어드는 ${name} 시간`, `월 ${minutes(lost)}`, maxLost ? (lost / maxLost) * 100 : 0, 'brown')}
         ${blocked ? `<p class="short" id="short${r.ratio}">약 ${minutes(r.remaining_minutes)}이 남아 ${minutes(short)}이 부족합니다.</p>`

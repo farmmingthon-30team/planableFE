@@ -100,7 +100,7 @@ export default {
       }
 
       const opts = data.options;
-      h1.innerHTML = `${opts.length === 2 ? '두' : opts.length}${opts.length === 2 ? '' : '개'} 계획을 비교한 뒤<br>하나를 선택해 주세요.`;
+      h1.innerHTML = opts.length === 1 ? '맞는 계획을 하나 찾았어요.<br>내용을 확인해 주세요.' : `${opts.length === 2 ? '두' : opts.length}${opts.length === 2 ? '' : '개'} 계획을 비교한 뒤<br>하나를 선택해 주세요.`;
       const recs = data.recommended_ratios ?? [];
       const ratiosText = recs.filter((r) => r.ratio > 0).map((r) => `${benefitShort(r.type)} 급여의 ${r.ratio}%`).join(', ');
       const pendingRec = get().input.benefits.some((b) => b.ratio == null);
