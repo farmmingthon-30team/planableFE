@@ -1,0 +1,14 @@
+# A1 나이 | /about/age | 390x856
+I Step Header(Step=0) | 390x101 | "글씨 크게" "화면 읽어 주기" "나에 대해 · 질문 1/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x313
+ I Speech Bubble | 342x115 | "먼저 나이대를 골라 주세요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x442 | fill bg/surface
+ F "Options" | H gap10 pad0,0,0,0 wrap | 358x264
+  I Option Card(Selected=false) | 174x81 | "영유아" "0–5세"
+  I Option Card(Selected=false) | 174x81 | "어린이" "6–11세"
+  I Option Card(Selected=false) | 174x81 | "청소년" "12–17세"
+  I Option Card(Selected=true) | 174x82 | "청년" "18–39세"
+  I Option Card(Selected=false) | 174x81 | "중장년" "40–64세"
+ I Voice Button | 358x52 | "말로 답하기"
+ I Button(Type=Primary) | 358x60 | "다음"

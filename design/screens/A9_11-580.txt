@@ -1,0 +1,16 @@
+# A9 음성 입력 중 · 같은 화면 | /info/needs | 390x856
+I Step Header(Step=1) | 390x117 | "글씨 크게" "화면 읽어 주기" "1 / 6 정보 입력 · 질문 4/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x307
+ I Speech Bubble | 342x109 | "듣고 있어요.\n천천히 말씀하셔도 괜찮아요."
+ I Mascot(Mood=hello) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x432 | fill bg/surface
+ F "Live Transcript" | V gap6 pad16,18,16,18 | 358x142 | fill brand/lavender-soft r20
+  T "받아 적는 중…" | Caption/14 Regular | brand/lavender
+  T "수영을 배우고 싶어요. 요즘 마음이 힘들어서 상담도 받고 싶어요. 시각장애로 혼자 이동하기 어려워서…" | Body/18 Regular | text/primary
+ F "Waveform" | H gap5 pad0,0,0,0 | 358x40
+  S rectangle "Rectangle" x20 (높이만 다른 막대) | fill brand/lavender r3
+ F "Stop" | V gap8 pad0,0,0,0 | 358x112
+  F "Stop Button" | H gap0 pad0,0,0,0 | 80x80 | fill brand/lavender r40
+   I Icon/stop | 32x32
+  T "말씀을 마치면 정지 버튼을 눌러 주세요." | Label/16 Medium | text/secondary
+ I Button(Type=Ghost) | 358x60 | "입력한 내용 수정하기"

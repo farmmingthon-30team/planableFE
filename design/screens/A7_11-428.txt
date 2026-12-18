@@ -1,0 +1,33 @@
+# A7 옮길 비율 | /info/ratio | 390x1487
+I Step Header(Step=1) | 390x117 | "글씨 크게" "화면 읽어 주기" "1 / 6 정보 입력 · 질문 3/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x345
+ I Speech Bubble | 342x147 | "바우처마다 얼마를\n개인예산으로 전환할까요?" "소리로 듣기"
+ I Mascot(Mood=check) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x1025 | fill bg/surface
+ F "Voucher picker" | V gap8 pad0,0,0,0 | 358x84
+  T "바우처를 하나씩 눌러 비율을 정해 주세요" | Body/16 Bold | text/primary
+  F "Voucher tabs" | H gap8 pad0,0,0,0 wrap | 358x52
+   I Choice Chip(State=Selected) | 174x52 | "활동지원 · 추천"
+   I Choice Chip(State=Default) | 151x51 | "주간활동 · 20%"
+ T "전환한 만큼 활동지원 시간이 줄어듭니다. 특별지원급여와 지자체 추가급여는 전환 대상에서 제외됩니다." | Caption/14 Regular | text/secondary
+ F "Options" | V gap8 pad0,0,0,0 | 358x478
+  I Option Card(Selected=true) | 358x82 | "전환 비율 추천받기" "필요한 시간을 기준으로 미전환도 비교합니다."
+  I Option Card(Selected=false) | 358x81 | "0% · 기존 급여 유지" "사업에 참여하지 않고 약 270시간을 유지합니다."
+  I Option Card(Selected=false) | 358x81 | "10% 전환" "월 46만 6,500원 · 약 27시간 감소"
+  I Option Card(Selected=false) | 358x101 | "15% 전환" "월 69만 9,750원 · 약 40시간 30분 감소\n필요한 235시간보다 5시간 30분 부족합니다."
+  I Option Card(Selected=false) | 358x101 | "20% 전환" "월 93만 3,000원 · 약 54시간 감소\n필요한 235시간보다 19시간 부족합니다."
+ F "전환 합계" | V gap8 pad14,16,14,16 | 358x209 | fill bg/base r14
+  T "전환 합계" | Body/16 Bold | text/primary
+  F "Fact / 활동지원" | H gap12 pad0,0,0,0 | 326x26
+   T "활동지원" | Body/16 Regular | text/secondary
+   T "추천 비율" | Body/16 Bold | text/primary
+  F "Fact / 주간활동(기본형) 20%" | H gap12 pad0,0,0,0 | 326x26
+   T "주간활동(기본형) 20%" | Body/16 Regular | text/secondary
+   T "월 45만 5,928원" | Body/16 Bold | text/primary
+  S rectangle "divider" | 326x1 | fill border/default
+  F "Fact / 개인예산 합계" | H gap12 pad0,0,0,0 | 326x24
+   T "개인예산 합계" | Body/16 Bold | text/primary
+   T "추천 후 확정" | Body/16 Bold | brand/primary
+  T "바우처는 최대 3개까지 선택할 수 있고, 각각 10·15·20% 중에서 정합니다. 주간활동 금액은 예상 금액입니다." | Caption/14 Regular | text/secondary
+ I Voice Button | 358x52 | "말로 답하기"
+ I Button(Type=Primary) | 358x60 | "다음"

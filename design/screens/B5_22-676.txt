@@ -1,0 +1,73 @@
+# B5 시뮬레이션 · 옮기는 만큼 잃는 것 | /result/simulate | 390x1733
+I Step Header(Step=5) | 390x117 | "글씨 크게" "화면 읽어 주기" "5 / 6 시뮬레이션"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "전환 비율에 따라 달라지는\n활동지원 시간을 비교해 주세요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Sheet" | V gap28 pad24,20,28,20 | 390x1192 | fill bg/surface
+ F "Page Head" | V gap8 pad0,0,0,0 | 350x94
+  T "전환 후 활동지원 시간" | Title/24 Bold | text/primary
+  T "현재 월 약 270시간 중 235시간이 필요합니다. 일반 시간대 기준으로 비교했습니다." | Body/16 Regular | text/secondary
+ F "Ratios" | V gap12 pad0,0,0,0 | 350x856
+  F "0% · 기존 활동지원 유지" | V gap12 pad18,18,18,18 | 350x207 | fill bg/surface stroke border/strong 1.5 r20
+   F "top" | H gap10 pad0,0,0,0 | 311x28
+    F "Radio" | H gap0 pad0,0,0,0 | 26x26 | fill bg/surface stroke border/strong 2 r13
+    T "0% · 기존 급여 유지" | Heading/20 Bold | text/primary
+   F "Fact / 한 달 개인예산" | H gap12 pad0,0,0,0 | 311x26
+    T "월 개인예산" | Body/16 Regular | text/secondary
+    T "0원" | Body/16 Bold | text/primary
+   F "Meter / 줄어드는 활동지원" | V gap6 pad0,0,0,0 | 311x26
+    F "Row" | H gap8 pad0,0,0,0 | 311x26
+     T "유지되는 활동지원 시간" | Body/16 Regular | text/secondary
+     T "약 270시간" | Body/16 Bold | status/loss
+   T "활동지원 급여를 전액 유지하고 다른 지원을 알아볼 수 있습니다." | Body/16 Regular | text/secondary
+  F "10%" | V gap12 pad18,18,18,18 | 350x199 | fill bg/surface stroke brand/primary 2.5 r20
+   F "top" | H gap10 pad0,0,0,0 | 309x28
+    F "Radio" | H gap0 pad0,0,0,0 | 26x26 | fill brand/primary stroke brand/primary 2 r13
+     S ellipse "Ellipse" | 10x10 | fill text/on-primary
+    T "10% 전환" | Heading/20 Bold | text/primary
+    F "Badge" | H gap0 pad3,10,3,10 | 46x26 | fill brand/primary r10
+     T "추천" | Caption/14 Regular | text/on-primary
+   F "Fact / 한 달 개인예산" | H gap12 pad0,0,0,0 | 309x26
+    T "월 개인예산" | Body/16 Regular | text/secondary
+    T "46만 6,500원" | Body/16 Bold | text/primary
+   F "Meter / 줄어드는 활동지원" | V gap6 pad0,0,0,0 | 309x42
+    F "Row" | H gap8 pad0,0,0,0 | 309x26
+     T "줄어드는 활동지원 시간" | Body/16 Regular | text/secondary
+     T "월 27시간" | Body/16 Bold | status/loss
+    F "Track" | free | 309x10 | fill bg/track r5
+     S rectangle "Fill" | 155x10 | fill status/loss r5
+   F "유지되는 활동지원 시간" | H gap12 pad0,0,0,0 | 309x26
+    T "유지되는 활동지원 시간" | Body/16 Regular | text/secondary
+    T "약 243시간" | Body/16 Bold | text/primary
+  F "15% · 선택 불가" | V gap12 pad18,18,18,18 | 350x219 | fill bg/base stroke border/strong 1.5 r20
+   F "top" | H gap10 pad0,0,0,0 | 311x28
+    T "15% · 필수 시간 미달" | Heading/20 Bold | text/primary
+   F "Fact / 한 달 개인예산" | H gap12 pad0,0,0,0 | 311x26
+    T "월 개인예산" | Body/16 Regular | text/secondary
+    T "69만 9,750원" | Body/16 Bold | text/primary
+   F "Meter / 줄어드는 활동지원" | V gap6 pad0,0,0,0 | 311x42
+    F "Row" | H gap8 pad0,0,0,0 | 311x26
+     T "줄어드는 활동지원 시간" | Body/16 Regular | text/secondary
+     T "월 40시간 30분" | Body/16 Bold | status/loss
+    F "Track" | free | 311x10 | fill bg/track r5
+     S rectangle "Fill" | 233x10 | fill status/loss r5
+   T "약 229시간 30분이 남아 5시간 30분이 부족합니다." | Body/16 Bold | status/loss
+  F "20% · 선택 불가" | V gap12 pad18,18,18,18 | 350x195 | fill bg/base stroke border/strong 1.5 r20
+   F "top" | H gap10 pad0,0,0,0 | 311x28
+    T "20% · 필수 시간 미달" | Heading/20 Bold | text/primary
+   F "Fact / 한 달 개인예산" | H gap12 pad0,0,0,0 | 311x26
+    T "월 개인예산" | Body/16 Regular | text/secondary
+    T "93만 3,000원" | Body/16 Bold | text/primary
+   F "Meter / 줄어드는 활동지원" | V gap6 pad0,0,0,0 | 311x42
+    F "Row" | H gap8 pad0,0,0,0 | 311x26
+     T "줄어드는 활동지원 시간" | Body/16 Regular | text/secondary
+     T "월 54시간" | Body/16 Bold | status/loss
+    F "Track" | free | 311x10 | fill bg/track r5
+     S rectangle "Fill" | 311x10 | fill status/loss r5
+   T "약 216시간이 남아 19시간이 부족합니다." | Body/16 Bold | status/loss
+ F "Callout" | V gap4 pad14,16,14,16 | 350x134 | fill brand/primary-soft r14
+  T "10% 전환 시 월 약 243시간 유지" | Body/16 Bold | brand/primary
+  T "필요한 235시간을 유지할 수 있습니다. 실제 지출이 월 24만 원이어도 줄어드는 시간은 전환액을 기준으로 계산합니다." | Body/16 Regular | text/primary
+F "Footer" | H gap10 pad14,16,28,16 | 390x103 | fill bg/surface stroke border/default
+ I Button(Type=Secondary) | 118x60 | "이전"
+ I Button(Type=Primary) | 230x60 | "다음: 최종 결정"

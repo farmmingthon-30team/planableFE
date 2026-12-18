@@ -1,0 +1,14 @@
+# B5 시뮬레이션 · 불러오는 중 | /result/simulate | 390x844
+I Step Header(Step=5) | 390x117 | "글씨 크게" "화면 읽어 주기" "5 / 6 시뮬레이션"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "전환 비율에 따라 달라지는\n활동지원 시간을 비교해 주세요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Sheet" | V gap28 pad24,20,28,20 | 390x303 | fill bg/surface
+ F "Loading" | H gap10 pad24,0,24,0 | 230x74
+  F "Spinner" | free | 20x20
+   S ellipse "Ellipse" | 20x20 | stroke border/default 3
+   S ellipse "Ellipse" | 20x20 | fill brand/primary
+  T "비율별로 다시 계산하고 있어요" | Body/16 Regular | text/secondary
+F "Footer" | H gap10 pad14,16,28,16 | 390x103 | fill bg/surface stroke border/default
+ I Button(Type=Secondary) | 118x60 | "이전"
+ I Button(Type=Primary) | 230x60 | "다음: 최종 결정"

@@ -1,0 +1,25 @@
+# A6 필수 시간과 지난달 이용 시간 | - | 390x917
+I Step Header(Step=1) | 390x117 | "글씨 크게" "화면 읽어 주기" "1 / 6 정보 입력 · 질문 2/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x345
+ I Speech Bubble | 342x147 | "한 달에 꼭 필요한 활동지원은\n몇 시간인가요?" "소리로 듣기"
+ I Mascot(Mood=hello) | 160x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x455 | fill bg/surface
+ T "현재 이용 가능 시간은 월 약 270시간입니다.\n식사·외출 등 꼭 필요한 도움을 합산해 주세요." | Caption/14 Regular | text/secondary
+ F "Need Cards" | H gap8 pad0,0,0,0 wrap | 358x94
+  F "필수 시간 조절" | free | 358x94 | fill bg/surface stroke border/default 1.5 r16
+   T "235시간" | 35/Bold | #000000
+   S ellipse "Ellipse 1" | 50x50 | fill brand/primary-soft
+   S ellipse "Ellipse 2" | 50x50 | fill brand/primary-soft
+   I minus | 24x24
+   I minus | 24x24
+   I minus | 24x24
+ F "Need Cards" | H gap8 pad0,0,0,0 wrap | 358x57
+  F "도움 요청" | free | 358x57 | fill bg/surface stroke border/default 1.5 r16
+   T "필요한 시간을 잘 모르겠어요" | 22/Medium | text/secondary
+ F "지난달 실제 이용 시간 (선택)" | V gap6 pad0,0,0,0 | 358x82
+  T "지난달 실제 이용 시간 (선택)" | Label/16 Medium | text/secondary
+  F "Box" | H gap0 pad0,16,0,16 | 358x52 | fill bg/surface stroke border/default 1.5 r14
+   T "모르면 비워 두세요" | Body/18 Regular | text/secondary
+   T "시간" | Body/18 Regular | text/secondary
+ T "지난달에 이용하지 않았다면 0을 입력해 주세요." | Caption/14 Regular | text/secondary
+ I Button(Type=Primary) | 358x60 | "다음"

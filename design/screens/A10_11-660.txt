@@ -1,0 +1,40 @@
+# A10 전체 항목 펼침 · 같은 화면 | /info/needs | 390x1118
+I Step Header(Step=1) | 390x117 | "글씨 크게" "화면 읽어 주기" "1 / 6 정보 입력 · 질문 4/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x345
+ I Speech Bubble | 342x147 | "하고 싶은 일이나 도움이\n필요한 일을 알려 주세요." "소리로 듣기"
+ I Mascot(Mood=worried) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x656 | fill bg/surface
+ T "원하는 항목을 고르거나 직접 입력해 주세요." | Label/16 Medium | text/secondary
+ F "Need Cards" | H gap8 pad0,0,0,0 wrap | 358x264
+  F "Card / 몸 건강" | H gap8 pad0,0,0,14 | 175x60 | fill brand/primary-soft stroke brand/primary 2 r16
+   T "🏃" | 24/Bold | text/primary
+   T "몸 건강" | Body/18 Bold | brand/primary
+  F "Card / 마음 건강" | H gap8 pad0,0,0,14 | 175x60 | fill brand/primary-soft stroke brand/primary 2 r16
+   T "🌿" | 24/Bold | text/primary
+   T "마음 건강" | Body/18 Bold | brand/primary
+  F "Card / 집" | H gap8 pad0,0,0,14 | 175x60 | fill bg/surface stroke border/default 1.5 r16
+   T "🏠" | 24/Bold | text/primary
+   T "집" | Body/18 Bold | text/primary
+  F "Card / 매일의 생활" | H gap8 pad0,0,0,14 | 175x60 | fill bg/surface stroke border/default 1.5 r16
+   T "☀️" | 24/Bold | text/primary
+   T "매일의 생활" | Body/18 Bold | text/primary
+  F "Card / 일하기" | H gap8 pad0,0,0,14 | 175x60 | fill bg/surface stroke border/default 1.5 r16
+   T "💼" | 24/Bold | text/primary
+   T "일하기" | Body/18 Bold | text/primary
+  F "Card / 배우기" | H gap8 pad0,0,0,14 | 175x60 | fill bg/surface stroke border/default 1.5 r16
+   T "📚" | 24/Bold | text/primary
+   T "배우기" | Body/18 Bold | text/primary
+  F "Card / 취미와 여가" | H gap8 pad0,0,0,14 | 175x60 | fill bg/surface stroke border/default 1.5 r16
+   T "🎨" | 24/Bold | text/primary
+   T "취미와 여가" | Body/18 Bold | text/primary
+  F "Card / 밖에 다니기" | H gap8 pad0,0,0,14 | 175x60 | fill brand/primary-soft stroke brand/primary 2 r16
+   T "🚌" | 24/Bold | text/primary
+   T "밖에 다니기" | Body/18 Bold | brand/primary
+ I Button(Type=Ghost) | 358x44 | "항목 접기  ▴"
+ F "Text Area" | V gap8 pad14,16,12,16 | 358x142 | fill bg/surface stroke brand/primary 2 r18
+  T "수영을 배우고 싶어요. 요즘 마음이 힘들어서 상담도 받고 싶어요. 시각장애로 혼자 이동하기 어려워서 이동 지원도 필요해요." | Body/18 Regular | text/primary
+  T "68 / 500자" | Caption/14 Regular | text/secondary
+ T "이름·주민번호·연락처는 적지 마세요." | Caption/14 Regular | text/secondary
+ F "Actions" | H gap10 pad0,0,0,0 | 358x60
+  I Voice Button | 174x60 | "말로 입력"
+  I Button(Type=Primary) | 174x60 | "분석하기"

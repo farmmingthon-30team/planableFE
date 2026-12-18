@@ -1,0 +1,12 @@
+# A3 장애 정도 | /about/severity | 390x844
+I Step Header(Step=0) | 390x101 | "글씨 크게" "화면 읽어 주기" "나에 대해 · 질문 3/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x313
+ I Speech Bubble | 342x115 | "장애 정도는 어떻게 되세요?" "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x398 | fill bg/surface
+ F "Options" | V gap10 pad0,0,0,0 | 358x220
+  I Option Card(Selected=false) | 358x59 | "심한 장애"
+  I Option Card(Selected=false) | 358x59 | "심하지 않은 장애"
+  I Option Card(Selected=true) | 358x82 | "잘 모르겠어요" "괜찮아요. 나중에 확인해도 돼요"
+ I Voice Button | 358x52 | "말로 답하기"
+ I Button(Type=Primary) | 358x60 | "다음"

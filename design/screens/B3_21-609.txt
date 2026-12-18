@@ -1,0 +1,102 @@
+# B3 선택지 · 카드 비교 | /result/options | 390x2012
+I Step Header(Step=3) | 390x117 | "글씨 크게" "화면 읽어 주기" "3 / 6 선택지"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "두 계획을 비교한 뒤\n하나를 선택해 주세요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Sheet" | V gap28 pad24,20,28,20 | 390x1471 | fill bg/surface
+ F "Page Head" | V gap8 pad0,0,0,0 | 350x158
+  T "개인예산 이용계획 비교" | Title/24 Bold | text/primary
+  T "두 계획의 월 전환액은 46만 6,500원입니다.\n활동지원 급여의 10%에 해당합니다." | Body/16 Regular | text/secondary
+  F "선결제 한도와 추가 부담 설정 (선택)" | H gap8 pad14,0,14,0 | 350x56
+   T "선결제 한도와 추가 부담 설정 (선택)" | Body/16 Bold | text/primary
+   T "›" | Heading/20 Bold | text/secondary
+ F "Plans" | V gap14 pad0,0,0,0 | 350x972
+  F "선택지 1" | V gap14 pad18,18,4,18 | 350x402 | fill bg/surface stroke brand/primary 2.5 r20
+   F "top" | H gap10 pad0,0,0,0 | 309x26
+    F "Radio" | H gap0 pad0,0,0,0 | 26x26 | fill brand/primary stroke brand/primary 2 r13
+     S ellipse "Ellipse" | 10x10 | fill text/on-primary
+    T "계획 1" | Label/16 Medium | text/secondary
+    F "Badge" | H gap0 pad3,10,3,10 | 46x26 | fill brand/primary r10
+     T "추천" | Caption/14 Regular | text/on-primary
+   F "title" | V gap2 pad0,0,0,0 | 309x28
+    T "요청하신 서비스 중심" | Heading/20 Bold | text/primary
+   F "amount" | H gap8 pad0,0,0,0 wrap | 309x38
+    T "월 24만 원" | Display/28 Bold | brand/primary
+    T "예상 지출" | Body/16 Regular | text/secondary
+   F "facts" | V gap12 pad0,0,0,0 | 309x172
+    F "Meter / 말씀하신 일" | V gap6 pad0,0,0,0 | 309x42
+     F "Row" | H gap8 pad0,0,0,0 | 309x26
+      T "요청 항목" | Body/16 Regular | text/secondary
+      T "3개 모두 반영" | Body/16 Bold | brand/primary
+     F "Track" | free | 309x10 | fill bg/track r5
+      S rectangle "Fill" | 309x10 | fill brand/primary r5
+    F "Meter / 줄어드는 활동지원" | V gap6 pad0,0,0,0 | 309x42
+     F "Row" | H gap8 pad0,0,0,0 | 309x26
+      T "줄어드는 활동지원 시간" | Body/16 Regular | text/secondary
+      T "월 27시간" | Body/16 Bold | status/loss
+     F "Track" | free | 309x10 | fill bg/track r5
+      S rectangle "Fill" | 155x10 | fill status/loss r5
+    F "Fact / 쓰는 곳" | H gap12 pad0,0,0,0 | 309x26
+     T "이용 서비스" | Body/16 Regular | text/secondary
+     T "상담 · 수영 · 이동 지원" | Body/16 Bold | text/primary
+    F "6개월 예상 지출" | H gap12 pad0,0,0,0 | 309x26
+     T "6개월 예상 지출" | Body/16 Regular | text/secondary
+     T "144만 원" | Body/16 Bold | text/primary
+   S rectangle "divider" | 309x1 | fill border/default
+   F "Why" | H gap8 pad0,0,12,0 | 309x40
+    T "계획 수립 근거 보기" | Body/16 Bold | brand/primary
+    T "⌄" | Heading/20 Bold | brand/primary
+  F "선택지 2" | V gap14 pad18,18,4,18 | 350x556 | fill bg/surface stroke border/strong 1.5 r20
+   F "top" | H gap10 pad0,0,0,0 | 311x26
+    F "Radio" | H gap0 pad0,0,0,0 | 26x26 | fill bg/surface stroke border/strong 2 r13
+    T "계획 2" | Label/16 Medium | text/secondary
+   F "title" | V gap2 pad0,0,0,0 | 311x82
+    T "재활 치료와 보조기기 추가" | Heading/20 Bold | text/primary
+    T "매달 10만 1,500원씩 남겨 10월에 보조기기를 구입하는 예시입니다." | Body/16 Regular | text/secondary
+   F "amount" | H gap8 pad0,0,0,0 wrap | 311x66
+    T "월 36만 5,000원" | Display/28 Bold | text/primary
+    T "10월에 보조기기 60만 원 추가 (1회)" | Body/16 Regular | text/secondary
+   F "facts" | V gap12 pad0,0,0,0 | 311x246
+    F "Meter / 채워지는 정도" | V gap6 pad0,0,0,0 | 311x42
+     F "Row" | H gap8 pad0,0,0,0 | 311x26
+      T "요청 항목" | Body/16 Regular | text/secondary
+      T "3개 모두 반영" | Body/16 Bold | text/primary
+     F "Track" | free | 311x10 | fill bg/track r5
+      S rectangle "Fill" | 311x10 | fill brand/primary r5
+    F "Meter / 줄어드는 활동지원" | V gap6 pad0,0,0,0 | 311x42
+     F "Row" | H gap8 pad0,0,0,0 | 311x26
+      T "줄어드는 활동지원 시간" | Body/16 Regular | text/secondary
+      T "월 27시간" | Body/16 Bold | status/loss
+     F "Track" | free | 311x10 | fill bg/track r5
+      S rectangle "Fill" | 156x10 | fill status/loss r5
+    F "Fact / 쓰는 곳" | H gap12 pad0,0,0,0 | 311x48
+     T "이용 서비스" | Body/16 Regular | text/secondary
+     T "상담 · 수영 · 이동 지원\n재활 치료 · 보조기기" | Body/16 Bold | text/primary
+    F "6개월 예상 지출" | H gap12 pad0,0,0,0 | 311x26
+     T "6개월 예상 지출" | Body/16 Regular | text/secondary
+     T "279만 원" | Body/16 Bold | text/primary
+    T "10월에는 96만 5,000원을 먼저 결제합니다. 보조기기 구입은 사전에 이용계획에 포함해야 합니다." | Caption/14 Regular | text/secondary
+   S rectangle "divider" | 311x1 | fill border/default
+   F "Why" | H gap8 pad0,0,12,0 | 311x40
+    T "계획 수립 근거 보기" | Body/16 Bold | brand/primary
+    T "⌄" | Heading/20 Bold | brand/primary
+ F "More info" | V gap0 pad0,0,0,0 | 350x115
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Link / 돈이 가지 않은 일의 까닭과 알아볼 곳" | H gap8 pad14,0,14,0 | 350x56
+   T "다른 지원을 받을 수 있는 서비스 보기" | Body/16 Bold | text/primary
+   T "›" | Heading/20 Bold | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Link / 두 계획 표로 비교하기" | H gap8 pad14,0,14,0 | 350x56
+   T "두 계획을 표로 비교하기" | Body/16 Bold | text/primary
+   T "›" | Heading/20 Bold | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+ F "Can I buy" | V gap10 pad0,0,0,0 | 350x90
+  T "개인예산으로 구입할 수 있는 품목 확인" | Heading/20 Bold | text/primary
+  F "Ask row" | H gap8 pad0,0,0,0 | 350x52
+   F "Input" | H gap0 pad0,0,0,16 | 276x52 | fill bg/surface stroke border/strong 1.5 r14
+    T "예: 노트북, 휠체어" | Body/16 Regular | text/secondary
+   F "Check" | H gap0 pad0,18,0,18 | 66x52 | fill brand/primary r14
+    T "확인" | Body/16 Bold | text/on-primary
+F "Footer" | H gap10 pad14,16,28,16 | 390x103 | fill bg/surface stroke border/default
+ I Button(Type=Secondary) | 118x60 | "이전"
+ I Button(Type=Primary) | 230x60 | "선택한 계획 보기"

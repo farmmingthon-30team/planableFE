@@ -1,0 +1,24 @@
+# A4 사는 곳 | /about/region | 390x853
+I Step Header(Step=0) | 390x101 | "글씨 크게" "화면 읽어 주기" "나에 대해 · 질문 4/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x377
+ I Speech Bubble | 342x179 | "어디에 사세요?\n그 지역의 기관과 제도를\n찾아 드려요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x375 | fill bg/surface
+ F "Region" | H gap10 pad0,0,0,0 | 358x82
+  F "Select / 시·도" | V gap6 pad0,0,0,0 | 174x82
+   T "시·도" | Label/16 Medium | text/secondary
+   F "Box" | H gap0 pad0,16,0,16 | 174x52 | fill bg/surface stroke border/default 1.5 r14
+    T "대구" | Body/18 Regular | text/primary
+    T "▾" | Body/18 Regular | text/secondary
+  F "Select / 시·군·구" | V gap6 pad0,0,0,0 | 174x82
+   T "시·군·구" | Label/16 Medium | text/secondary
+   F "Box" | H gap0 pad0,16,0,16 | 174x52 | fill bg/surface stroke border/default 1.5 r14
+    T "수성구" | Body/18 Regular | text/primary
+    T "▾" | Body/18 Regular | text/secondary
+ T "수성구는 2026년 시범지역이 아니에요. 여기서는 신청 없이 예시로만 계산해 볼 수 있어요." | Caption/14 Regular | text/secondary
+ F "Pilot" | H gap8 pad0,0,0,0 | 358x51
+  I Choice Chip(State=Default) | 182x51 | "충북 청주시로 고르기"
+  F "Badge" | H gap0 pad4,10,4,10 | 118x28 | fill brand/lavender-soft r10
+   T "2026년 시범지역" | Caption/14 Regular | brand/lavender
+ I Voice Button | 358x52 | "말로 답하기"
+ I Button(Type=Primary) | 358x60 | "모의 계산 계속하기"

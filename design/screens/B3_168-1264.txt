@@ -1,0 +1,28 @@
+# B3 결제 조건 설정 · 선택 | /result/options | 390x1166
+I Step Header(Step=3) | 390x117 | "글씨 크게" "화면 읽어 주기" "3 / 6 선택지"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "먼저 결제할 수 있는 금액을\n알려 주세요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Sheet" | V gap18 pad24,20,28,20 | 390x728 | fill bg/surface
+ T "결제 조건 설정 (선택)" | Title/24 Bold | text/primary
+ T "설정한 금액 안에서 이용할 수 있는 계획을 비교합니다. 입력하지 않아도 됩니다." | Body/16 Regular | text/secondary
+ F "한 달에 먼저 결제할 수 있는 금액" | V gap6 pad0,0,0,0 | 350x82
+  T "한 달에 먼저 결제할 수 있는 금액" | Label/16 Medium | text/secondary
+  F "Box" | H gap0 pad0,16,0,16 | 350x52 | fill bg/surface stroke border/default 1.5 r14
+   T "300,000" | Body/18 Regular | text/secondary
+   T "원" | Body/18 Regular | text/secondary
+ F "추가 부담 선택" | V gap8 pad0,0,0,0 | 350x88
+  T "예산을 넘어도 직접 부담할 수 있나요?" | Body/18 Bold | text/primary
+  F "선택 항목" | H gap8 pad0,0,0,0 wrap | 350x52
+   I Choice Chip(State=Selected) | 85x52 | "예"
+   I Choice Chip(State=Default) | 87x51 | "아니요"
+ F "한 달에 추가로 부담할 수 있는 금액" | V gap6 pad0,0,0,0 | 350x82
+  T "한 달에 추가로 부담할 수 있는 금액" | Label/16 Medium | text/secondary
+  F "Box" | H gap0 pad0,16,0,16 | 350x52 | fill bg/surface stroke border/default 1.5 r14
+   T "50,000" | Body/18 Regular | text/secondary
+   T "원" | Body/18 Regular | text/secondary
+ F "두 금액은 어떻게 다른가요?" | V gap4 pad14,16,14,16 | 350x108 | fill bg/base r14
+  T "두 금액은 어떻게 다른가요?" | Body/16 Bold | text/primary
+  T "20만 원을 먼저 내고 15만 원을 지원받으면, 최종적으로 직접 부담하는 금액은 5만 원입니다." | Body/16 Regular | text/primary
+ I Button(Type=Primary) | 350x60 | "조건 적용하기"
+ I Button(Type=Ghost) | 350x44 | "설정 없이 비교하기"

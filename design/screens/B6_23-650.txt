@@ -1,0 +1,65 @@
+# B6 최종 결정 · 담당자와 이야기하기 | /result/decide | 390x1862
+I Step Header(Step=6) | 390x117 | "글씨 크게" "화면 읽어 주기" "6 / 6 최종 결정"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "선택하신 계획을 바탕으로\n담당자와 상담해 주세요." "소리로 듣기"
+ I Mascot(Mood=check) | 150x150
+F "Sheet" | V gap28 pad24,20,32,20 | 390x1424 | fill bg/surface
+ F "Page Head" | V gap8 pad0,0,0,0 | 350x176
+  T "선택한 계획 요약" | Title/24 Bold | text/primary
+  F "Callout" | V gap4 pad14,16,14,16 | 350x134 | fill bg/base r14
+   T "수성구 모의 계산 결과" | Body/16 Bold | text/primary
+   T "수성구는 2026년 시범사업 대상 지역에 포함되지 않습니다. 이 계획은 신청용으로 사용할 수 없으며 상담 시 참고할 수 있습니다." | Body/16 Regular | text/primary
+ F "Key numbers" | V gap14 pad0,0,0,0 | 350x238
+  F "매달 옮기는 금액" | H gap8 pad0,0,0,0 | 350x28
+   T "월 전환액" | Body/16 Regular | text/secondary
+   T "46만 6,500원" | Heading/20 Bold | brand/primary
+  F "Big / 매달 쓰는 돈" | H gap8 pad0,0,0,0 | 350x28
+   T "월 예상 지출 (선결제)" | Body/16 Regular | text/secondary
+   T "24만 원" | Heading/20 Bold | brand/primary
+  F "매달 남을 금액" | H gap8 pad0,0,0,0 | 350x28
+   T "매월 새로 남는 금액" | Body/16 Regular | text/secondary
+   T "22만 6,500원" | Heading/20 Bold | brand/primary
+  F "Big / 줄어드는 활동지원" | H gap8 pad0,0,0,0 | 350x28
+   T "줄어드는 활동지원 시간" | Body/16 Regular | text/secondary
+   T "월 약 27시간" | Heading/20 Bold | status/loss
+  F "Big / 6개월 합계" | H gap8 pad0,0,0,0 | 350x28
+   T "6개월 예상 지출" | Body/16 Regular | text/secondary
+   T "144만 원" | Heading/20 Bold | text/primary
+  F "6개월 누적 예상 잔액" | H gap8 pad0,0,0,0 | 350x28
+   T "6개월 누적 예상 잔액" | Body/16 Regular | text/secondary
+   T "135만 9,000원" | Heading/20 Bold | text/primary
+ F "월별 이월액과 잔액 보기" | H gap8 pad14,0,14,0 | 350x56
+  T "월별 이월액과 잔액 보기" | Body/16 Bold | text/primary
+  T "›" | Heading/20 Bold | text/secondary
+ F "정산 및 잔액 안내" | V gap4 pad14,16,14,16 | 350x160 | fill bg/base r14
+  T "정산 시 확인할 사항" | Body/16 Bold | text/primary
+  T "인정된 지출액에서 기존 본인부담금이 먼저 공제될 수 있습니다. 사업 종료 후 돌려받는 공제액과 달리, 예산을 초과해 직접 낸 금액은 돌려받을 수 없습니다." | Body/16 Regular | text/primary
+ F "Details" | V gap0 pad0,0,0,0 | 350x432
+  T "계획 상세 정보" | Heading/20 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Row / 고른 계획" | V gap2 pad12,0,12,0 | 350x70
+   T "선택한 계획" | Caption/14 Regular | text/secondary
+   T "계획 1 · 요청하신 서비스 중심 (10% 전환)" | Body/16 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Row / 한 달 예산 · 남는 돈" | V gap2 pad12,0,12,0 | 350x70
+   T "전환 후 활동지원 시간" | Caption/14 Regular | text/secondary
+   T "월 약 243시간 유지 · 필요한 시간 235시간" | Body/16 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Row / 담은 것" | V gap2 pad12,0,12,0 | 350x70
+   T "요청 항목 반영 내역" | Caption/14 Regular | text/secondary
+   T "3개 모두 반영 (수영 · 상담 · 이동 지원)" | Body/16 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Row / 중요한 순서" | V gap2 pad12,0,12,0 | 350x70
+   T "지원 우선순위" | Caption/14 Regular | text/secondary
+   T "몸 건강 → 마음 건강 → 밖에 다니기" | Body/16 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Row / 품목 (한 달)" | V gap2 pad12,0,12,0 | 350x118
+   T "서비스별 월 예상 지출" | Caption/14 Regular | text/secondary
+   T "마음 상담 12만 원\n수영 8만 원\n이동 지원(콜택시·택시) 4만 원" | Body/16 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+ F "Actions" | V gap10 pad0,0,0,0 | 350x166
+  I Button(Type=Primary) | 350x60 | "계획서 보기 · 인쇄"
+  I Button(Type=Secondary) | 350x60 | "처음부터 다시"
+  F "Links" | H gap20 pad0,0,0,0 | 350x26
+   T "계산 근거와 가정 보기" | Body/16 Regular | text/secondary
+   T "이전으로" | Body/16 Regular | text/secondary

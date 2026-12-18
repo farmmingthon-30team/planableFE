@@ -1,0 +1,92 @@
+# B2 분석 · 이렇게 이해했어요 | /result/analysis | 390x1769
+I Step Header(Step=2) | 390x117 | "글씨 크게" "화면 읽어 주기" "2 / 6 분석"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "입력하신 내용을 정리했습니다.\n맞는지 확인해 주세요." "소리로 듣기"
+ I Mascot(Mood=check) | 150x150
+F "Sheet" | V gap28 pad24,20,28,20 | 390x1228 | fill bg/surface
+ F "Page Head" | V gap8 pad0,0,0,0 | 350x62
+  T "입력 내용 확인" | Title/24 Bold | text/primary
+  F "AI status" | H gap8 pad0,0,0,0 | 350x20
+   S ellipse "Ellipse" | 8x8 | fill brand/lavender
+   T "필요한 지원을 정리했습니다." | Caption/14 Regular | text/secondary
+   T "분석 과정 보기" | Caption/14 Regular | brand/primary
+ F "쓰신 말" | V gap12 pad0,0,0,0 | 350x150
+  T "입력하신 내용" | Heading/20 Bold | text/primary
+  F "Quote" | H gap14 pad0,0,0,0 | 350x78
+   S rectangle "quote bar" | 4x78 | fill brand/primary r2
+   T "수영을 배우고 싶어요. 요즘 마음이 힘들어서 상담도 받고 싶어요. 시각장애로 혼자 이동하기 어려워서 이동 지원도 필요해요." | 16/
+  T "밑줄은 지원 항목을 정할 때 참고한 부분입니다." | Caption/14 Regular | text/secondary
+ F "도움이 필요한 일" | V gap0 pad0,0,0,0 | 350x478
+  F "head" | V gap4 pad0,0,8,0 | 350x66
+   T "필요한 지원" | Heading/20 Bold | text/primary
+   T "필요하지 않은 항목은 선택을 해제해 주세요." | Body/16 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Need / 몸 건강 · 수영" | H gap14 pad14,0,14,0 | 350x84
+   F "Checkbox" | H gap0 pad0,0,0,0 | 26x26 | fill brand/primary stroke brand/primary 2 r6
+    I Icon/check | 18x18
+   F "text" | V gap2 pad0,0,0,0 | 310x56
+    T "몸 건강 · 수영" | Body/18 Bold | text/primary
+    T "“수영을 배우고 싶어요”" | Body/16 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Need / 마음 건강 · 상담" | H gap14 pad14,0,14,0 | 350x84
+   F "Checkbox" | H gap0 pad0,0,0,0 | 26x26 | fill brand/primary stroke brand/primary 2 r6
+    I Icon/check | 18x18
+   F "text" | V gap2 pad0,0,0,0 | 310x56
+    T "마음 건강 · 상담" | Body/18 Bold | text/primary
+    T "“마음이 힘들어서 상담도 받고 싶어요”" | Body/16 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Need / 밖에 다니기 · 이동 지원" | H gap14 pad14,0,14,0 | 350x84
+   F "Checkbox" | H gap0 pad0,0,0,0 | 26x26 | fill brand/primary stroke brand/primary 2 r6
+    I Icon/check | 18x18
+   F "text" | V gap2 pad0,0,0,0 | 310x56
+    T "밖에 다니기 · 이동 지원" | Body/18 Bold | text/primary
+    T "“혼자 이동하기 어려워서 이동 지원도 필요해요”" | Body/16 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "More" | V gap8 pad14,0,0,0 | 350x156
+   T "지원 항목 추가" | Body/16 Bold | text/primary
+   F "chips" | H gap8 pad0,0,0,0 wrap | 350x110
+    I Choice Chip(State=Default) | 71x51 | "+ 집"
+    I Choice Chip(State=Default) | 132x51 | "+ 매일의 생활"
+    I Choice Chip(State=Default) | 100x51 | "+ 일하기"
+    I Choice Chip(State=Default) | 100x51 | "+ 배우기"
+    I Choice Chip(State=Default) | 132x51 | "+ 취미와 여가"
+ F "중요한 순서" | V gap0 pad0,0,0,0 | 350x274
+  F "head" | V gap4 pad0,0,8,0 | 350x66
+   T "지원 우선순위" | Heading/20 Bold | text/primary
+   T "가장 중요한 항목을 맨 위로 옮겨 주세요." | Body/16 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Rank 1" | H gap12 pad10,0,10,0 | 350x68
+   F "Num" | H gap0 pad0,0,0,0 | 30x30 | fill brand/primary r15
+    T "1" | Body/16 Bold | text/on-primary
+   T "몸 건강" | Body/18 Bold | text/primary
+   F "위로" | H gap0 pad0,0,0,0 | 48x48 | fill bg/surface stroke border/strong 1.5 r12 op0.3
+    T "↑" | Heading/20 Bold | text/primary
+   F "아래로" | H gap0 pad0,0,0,0 | 48x48 | fill bg/surface stroke border/strong 1.5 r12
+    T "↓" | Heading/20 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Rank 2" | H gap12 pad10,0,10,0 | 350x68
+   F "Num" | H gap0 pad0,0,0,0 | 30x30 | fill brand/primary r15
+    T "2" | Body/16 Bold | text/on-primary
+   T "마음 건강" | Body/18 Bold | text/primary
+   F "위로" | H gap0 pad0,0,0,0 | 48x48 | fill bg/surface stroke border/strong 1.5 r12
+    T "↑" | Heading/20 Bold | text/primary
+   F "아래로" | H gap0 pad0,0,0,0 | 48x48 | fill bg/surface stroke border/strong 1.5 r12
+    T "↓" | Heading/20 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Rank 3" | H gap12 pad10,0,10,0 | 350x68
+   F "Num" | H gap0 pad0,0,0,0 | 30x30 | fill brand/primary r15
+    T "3" | Body/16 Bold | text/on-primary
+   T "밖에 다니기" | Body/18 Bold | text/primary
+   F "위로" | H gap0 pad0,0,0,0 | 48x48 | fill bg/surface stroke border/strong 1.5 r12
+    T "↑" | Heading/20 Bold | text/primary
+   F "아래로" | H gap0 pad0,0,0,0 | 48x48 | fill bg/surface stroke border/strong 1.5 r12 op0.3
+    T "↓" | Heading/20 Bold | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+ F "밖에 다니기" | V gap12 pad0,0,0,0 | 350x100
+  T "이동 지원이 필요하신가요?" | Heading/20 Bold | text/primary
+  F "options" | H gap10 pad0,0,0,0 | 350x60
+   I Option Card(Selected=true) | 171x60 | "예"
+   I Option Card(Selected=false) | 170x59 | "아니요"
+F "Footer" | H gap10 pad14,16,28,16 | 390x103 | fill bg/surface stroke border/default
+ I Button(Type=Secondary) | 118x60 | "이전"
+ I Button(Type=Primary) | 230x60 | "계획 비교하기"

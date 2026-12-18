@@ -1,0 +1,37 @@
+# A7 옮길 비율 · 바우처 3개 (발달재활 탭) | /info/ratio | 390x1540
+I Step Header(Step=1) | 390x117 | "글씨 크게" "화면 읽어 주기" "1 / 6 정보 입력 · 질문 3/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x345
+ I Speech Bubble | 342x147 | "바우처마다 얼마를\n개인예산으로 전환할까요?" "소리로 듣기"
+ I Mascot(Mood=check) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x1078 | fill bg/surface
+ F "Voucher picker" | V gap8 pad0,0,0,0 | 358x143
+  T "바우처를 하나씩 눌러 비율을 정해 주세요" | Body/16 Bold | text/primary
+  F "Voucher tabs" | H gap8 pad0,0,0,0 wrap | 358x111
+   I Choice Chip(State=Default) | 151x51 | "활동지원 · 10%"
+   I Choice Chip(State=Default) | 165x51 | "방과후활동 · 10%"
+   I Choice Chip(State=Selected) | 178x52 | "발달재활 · 20%"
+ T "발달재활은 금액 바우처라 시간이 아니라 이용 금액이 줄어듭니다. 다형(월 26만 원) 기준입니다." | Caption/14 Regular | text/secondary
+ F "Options" | V gap8 pad0,0,0,0 | 358x438
+  I Option Card(Selected=false) | 358x81 | "전환 비율 추천받기" "필요한 이용 금액을 기준으로 미전환도 비교합니다."
+  I Option Card(Selected=false) | 358x81 | "0% · 기존 급여 유지" "월 26만 원을 그대로 이용합니다."
+  I Option Card(Selected=false) | 358x81 | "10% 전환" "월 2만 6,000원 전환 · 23만 4,000원 이용"
+  I Option Card(Selected=false) | 358x81 | "15% 전환" "월 3만 9,000원 전환 · 22만 1,000원 이용"
+  I Option Card(Selected=true) | 358x82 | "20% 전환" "월 5만 2,000원 전환 · 20만 8,000원 이용"
+ F "전환 합계" | V gap8 pad14,16,14,16 | 358x243 | fill bg/base r14
+  T "전환 합계" | Body/16 Bold | text/primary
+  F "Fact / 활동지원 10%" | H gap12 pad0,0,0,0 | 326x26
+   T "활동지원 10%" | Body/16 Regular | text/secondary
+   T "월 46만 6,500원" | Body/16 Bold | text/primary
+  F "Fact / 방과후활동 10%" | H gap12 pad0,0,0,0 | 326x26
+   T "방과후활동 10%" | Body/16 Regular | text/secondary
+   T "월 11만 3,982원" | Body/16 Bold | text/primary
+  F "Fact / 발달재활 20%" | H gap12 pad0,0,0,0 | 326x26
+   T "발달재활 20%" | Body/16 Regular | text/secondary
+   T "월 5만 2,000원" | Body/16 Bold | text/primary
+  S rectangle "divider" | 326x1 | fill border/default
+  F "Fact / 개인예산 합계" | H gap12 pad0,0,0,0 | 326x24
+   T "개인예산 합계" | Body/16 Bold | text/primary
+   T "월 63만 2,482원" | Body/16 Bold | brand/primary
+  T "방과후활동 금액은 예상 금액입니다. 바우처는 최대 3개까지 선택할 수 있습니다." | Caption/14 Regular | text/secondary
+ I Voice Button | 358x52 | "말로 답하기"
+ I Button(Type=Primary) | 358x60 | "다음"

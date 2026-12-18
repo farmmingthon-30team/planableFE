@@ -1,0 +1,76 @@
+import { USE_MOCK, API_BASE, MOCK_DELAY_MS } from './config.js';
+import { mockHandlers } from './mock/handlers.js';
+
+// 서버 에러를 화면에서 쓰기 쉽게 감싼 것
+export class ApiError extends Error {
+  constructor({ code, message, field }) {
+    super(message);
+    this.code = code;
+    this.field = field ?? null; // 예: "benefits[0].ratio" → 해당 입력 칸 아래에 표시
+  }
+}
+
+async function request(method, path, body) {
+  let json;
+  if (USE_MOCK) {
+    const key = `${method} ${path.split('?')[0]}`;
+    const handler = mockHandlers[key];
+    if (!handler) throw new ApiError({ code: 'NO_MOCK', message: `가짜 응답이 없어요: ${key}` });
+    await new Promise((r) => setTimeout(r, MOCK_DELAY_MS));
+    json = structuredClone(handler(body, path));
+  } else {
+    let res;
+    try {
+      res = await fetch(API_BASE + path, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json; charset=utf-8' } : {},
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      json = await res.json();
+    } catch {
+      throw new ApiError({ code: 'NETWORK', message: '서버에 연결하지 못했어요. 잠시 뒤 다시 해 주세요.' });
+    }
+  }
+
+  if (!json.success) throw new ApiError(json.error ?? { code: 'UNKNOWN', message: '알 수 없는 오류예요.' });
+  // hold, llm_used=false 는 오류가 아님 → 그대로 data로 돌려줌
+  return { data: json.data, warnings: json.warnings ?? [], meta: json.meta ?? {} };
+}
+
+const post = (path, body) => request('POST', path, body);
+const getReq = (path) => request('GET', path);
+
+// ── 엔드포인트 (프론트개발명세 5절 · Notion 12-19 기준) ──
+const RATIOS = [0, 10, 15, 20];
+const profileOf = (input) => ({ age_group: input.profile.age_group, disability_types: input.profile.disability_types });
+
+export const api = {
+  health: () => getReq('/health'),
+
+  // meta: 참조 데이터 → 한 번 받으면 캐시 (staleTime: Infinity)
+  options: cached(() => getReq('/meta/options')),
+  benefitTiers: cached(() => getReq('/meta/benefit-tiers')),
+  services: cached(() => getReq('/meta/services')),
+  glossary: (terms) => getReq(`/meta/glossary?terms=${encodeURIComponent(terms.join(','))}`),
+  regions: (sido) => getReq(`/meta/regions${sido ? `?sido=${encodeURIComponent(sido)}` : ''}`),
+
+  // 계산
+  budgetPreview: (benefits) => post('/budget/preview', { benefits, ratios: RATIOS }),
+  parseNeeds: ({ engine, text, input, inputMode, base = null }) =>
+    post('/needs/parse', { engine, text, profile: profileOf(input), input_mode: inputMode, base }),
+  planOptions: (input) => post('/plans/options', { input }),
+  planDetail: (input, optionId) => post('/plans/detail', { input, option_id: optionId }),
+  simulateRatios: (input, optionKind, targetBenefit) =>
+    post('/simulate/ratios', { input, option_kind: optionKind, target_benefit: targetBenefit, ratios: RATIOS }),
+  revise: (input, optionId, { message = null, commands = null }) =>
+    post('/plans/revise', { input, option_id: optionId, message, commands }),
+  checkItem: (itemText, input, purposeText = '') =>
+    post('/eligibility/check', { item_text: itemText, purpose_text: purposeText, profile: profileOf(input) }),
+  report: (input, optionId) => post('/report', { input, option_id: optionId }),
+  explain: (scope, options) => post('/explain', { scope, option_ids: options.map((o) => o.id), options }),
+};
+
+function cached(fn) {
+  let p = null;
+  return () => (p ??= fn().catch((e) => { p = null; throw e; }));
+}

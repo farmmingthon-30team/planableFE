@@ -1,0 +1,28 @@
+# B4 초과분 본인 부담 예시 | /result/detail | 390x1128
+I Step Header(Step=4) | 390x117 | "글씨 크게" "화면 읽어 주기" "4 / 6 세부 계획"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "먼저 내는 돈과 정산 후에\n부담할 돈을 비교해 보세요." "소리로 듣기"
+ I Mascot(Mood=next) | 150x150
+F "Sheet" | V gap18 pad24,20,28,20 | 390x690 | fill bg/surface
+ T "20만 원짜리 서비스 이용 예시" | Title/24 Bold | text/primary
+ T "이용계획에 포함된 서비스의 비용이 모두 인정되고, 이월액을 합친 예산이 15만 원인 경우입니다." | Body/16 Regular | text/secondary
+ F "결제와 정산" | V gap14 pad0,0,0,0 | 350x154
+  F "먼저 결제하는 금액" | H gap12 pad0,0,0,0 | 350x28
+   T "먼저 결제하는 금액" | Body/16 Regular | text/secondary
+   T "20만 원" | Body/18 Bold | text/primary
+  F "사용 가능한 예산" | H gap12 pad0,0,0,0 | 350x28
+   T "사용 가능한 예산" | Body/16 Regular | text/secondary
+   T "15만 원" | Body/18 Bold | brand/primary
+  F "예상 지원액 (공제 전)" | H gap12 pad0,0,0,0 | 350x28
+   T "예상 지원액 (공제 전)" | Body/16 Regular | text/secondary
+   T "15만 원" | Body/18 Bold | brand/primary
+  F "직접 부담하는 초과분" | H gap12 pad0,0,0,0 | 350x28
+   T "직접 부담하는 초과분" | Body/16 Regular | text/secondary
+   T "5만 원" | Body/18 Bold | text/primary
+ F "지난달에 5만 원이 남았다면?" | V gap4 pad14,16,14,16 | 350x134 | fill bg/base r14
+  T "지난달에 5만 원이 남았다면?" | Body/16 Bold | text/primary
+  T "이번 달 전환액 15만 원에 이월액 5만 원이 더해져 총 20만 원을 쓸 수 있습니다. 이 경우 예산을 초과하는 금액은 없습니다." | Body/16 Regular | text/primary
+ F "증빙 제출" | V gap8 pad0,0,0,0 | 350x114
+  T "정산 절차" | Body/18 Bold | text/primary
+  T "먼저 결제한 뒤 영수증과 필요한 증빙을 제출합니다. 심사 결과와 기존 본인부담금 공제에 따라 실제 입금액은 달라질 수 있습니다." | Body/16 Regular | text/secondary
+ I Button(Type=Primary) | 350x60 | "세부 계획으로 돌아가기"

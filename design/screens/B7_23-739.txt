@@ -1,0 +1,70 @@
+# B7 이용계획서 초안 | /report | 390x1854
+F "Doc Top Bar" | H gap8 pad16,16,16,16 | 390x61 | fill bg/surface stroke border/default
+ T "이용계획서 초안" | Body/18 Bold | text/primary
+ T "← 결과로 돌아가기" | Body/16 Bold | brand/primary
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "이용계획서 초안입니다.\n지원인과 함께 검토해 주세요." "소리로 듣기"
+ I Mascot(Mood=celebrate) | 150x150
+F "Sheet" | V gap28 pad24,20,32,20 | 390x1472 | fill bg/surface
+ F "Page Head" | V gap10 pad0,0,0,0 | 350x97
+  F "Title" | H gap10 pad0,0,0,0 | 350x35
+   T "개인예산 이용계획서" | Title/24 Bold | text/primary
+   F "Draft" | H gap0 pad4,10,4,10 | 53x35 | stroke text/primary 1.5 r10
+    T "초안" | Label/16 Medium | text/primary
+  T "수성구 모의 계산을 바탕으로 한 상담용 초안입니다.\n인쇄 후 빈칸을 작성해 주세요." | Body/16 Regular | text/secondary
+ F "Doc" | V gap0 pad0,0,0,0 | 350x1103
+  S rectangle "divider" | 350x1 | fill border/default
+  F "1. 나에 대해" | V gap8 pad18,0,18,0 | 350x178
+   T "1. 기본 정보" | Body/18 Bold | text/primary
+   F "Write / 이름" | V gap4 pad0,0,0,0 | 350x72
+    T "이름" | Caption/14 Regular | text/secondary
+    F "line" | H gap0 pad10,0,10,0 | 350x48 | stroke border/strong
+     T "인쇄 후 직접 작성해 주세요." | Body/16 Regular | text/secondary
+   T "장애 유형 및 정도　시각장애 / 정도 __________" | Body/16 Regular | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "2. 나를 돕는 사람들" | V gap8 pad18,0,18,0 | 350x144
+   T "2. 지원인 및 가족" | Body/18 Bold | text/primary
+   F "Write / 지원인 · 가족" | V gap4 pad0,0,0,0 | 350x72
+    T "지원인 · 가족" | Caption/14 Regular | text/secondary
+    F "line" | H gap0 pad10,0,10,0 | 350x48 | stroke border/strong
+     T "인쇄 후 직접 작성해 주세요." | Body/16 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "3. 지금 받는 서비스" | V gap8 pad18,0,18,0 | 350x124
+   T "3. 현재 이용 중인 서비스" | Body/18 Bold | text/primary
+   T "활동지원 8구간 · 월 10% 전환 가정\n전환 후 약 243시간 유지 (필수 235시간)" | Body/16 Regular | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "4. 필요한 도움" | V gap8 pad18,0,18,0 | 350x150
+   T "4. 필요한 도움" | Body/18 Bold | text/primary
+   T "1순위 몸 건강 · 수영 배우기\n2순위 마음 건강 · 상담받기\n3순위 밖에 다니기 · 이동 지원받기" | Body/16 Regular | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "5. 개인예산으로 쓰고 싶은 서비스" | V gap8 pad18,0,18,0 | 350x98
+   T "5. 개인예산으로 이용할 서비스" | Body/18 Bold | text/primary
+   T "마음 상담, 수영, 이동 지원(콜택시·택시)" | Body/16 Regular | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "6. 서비스별 편성 예산 (6개월)" | V gap8 pad18,0,18,0 | 350x403
+   T "6. 서비스별 편성 예산 (6개월)" | Body/18 Bold | text/primary
+   F "Tr 마음 상담" | H gap8 pad8,0,8,0 | 350x42
+    T "마음 상담" | Body/16 Regular | text/primary
+    T "72만 원" | Body/16 Bold | text/primary
+   F "Tr 운동 (헬스·수영)" | H gap8 pad8,0,8,0 | 350x42
+    T "수영" | Body/16 Regular | text/primary
+    T "48만 원" | Body/16 Bold | text/primary
+   F "Tr 이동 지원" | H gap8 pad8,0,8,0 | 350x42
+    T "이동 지원" | Body/16 Regular | text/primary
+    T "24만 원" | Body/16 Bold | text/primary
+   S rectangle "divider" | 350x1 | fill border/default
+   F "Total" | H gap8 pad0,0,0,0 | 350x24
+    T "예상 지출" | Body/16 Bold | text/primary
+    T "144만 원" | Body/16 Bold | brand/primary
+   F "6개월 전환액" | H gap8 pad8,0,8,0 | 350x42
+    T "6개월 전환액" | Body/16 Regular | text/primary
+    T "279만 9,000원" | Body/16 Bold | text/primary
+   F "6개월 예상 잔액" | H gap8 pad8,0,8,0 | 350x42
+    T "6개월 누적 예상 잔액" | Body/16 Regular | text/primary
+    T "135만 9,000원" | Body/16 Bold | text/primary
+   T "5월부터 10월까지 매월 남은 예산을 이월해 계산했습니다. 마지막 달의 잔액은 환급 예정액이 아닙니다." | Caption/14 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+ F "Actions" | V gap10 pad0,0,0,0 | 350x160
+  I Button(Type=Primary) | 350x60 | "인쇄하기"
+  I Button(Type=Secondary) | 350x60 | "결과로 돌아가기"
+  T "이름과 등록번호는 이 화면에서 수집하지 않습니다." | Caption/14 Regular | text/secondary

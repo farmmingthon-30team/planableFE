@@ -1,0 +1,20 @@
+# A5-2 바우처 확인 · 방과후활동만 | /info/benefit/confirm | 390x844
+I Step Header(Step=1) | 390x117 | "글씨 크게" "화면 읽어 주기" "1 / 6 정보 입력 · 질문 1/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x345
+ I Speech Bubble | 342x147 | "받는 바우처가\n이렇게 맞나요?" "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x382 | fill bg/surface
+ F "Heading" | V gap4 pad0,0,0,0 | 358x52
+  T "내 바우처 1개" | Heading/20 Bold | text/primary
+  T "결정 통지서와 다르면 직접 고칠 수 있어요." | Caption/14 Regular | text/secondary
+ F "Card / 청소년 발달장애인 방과후활동" | V gap10 pad16,16,16,16 | 358x169 | fill bg/surface stroke border/default 1.5 r16
+  F "Head" | H gap8 pad0,0,0,0 between | 323x28
+   T "청소년 발달장애인 방과후활동" | Body/18 Bold | text/primary
+  F "Row / 월 시간" | H gap8 pad0,0,0,0 between | 323x26
+   T "월 시간" | Body/16 Regular | text/secondary
+   T "66시간" | Body/16 Bold | text/primary
+  F "Row / 월 급여" | H gap8 pad0,0,0,0 between | 323x26
+   T "월 급여" | Body/16 Regular | text/secondary
+   T "113만 9,820원" | Body/16 Bold | text/primary
+  T "통지서와 다르면 직접 입력 ›" | Body/16 Bold | brand/primary
+ I Button(Type=Primary) | 358x60 | "다음"

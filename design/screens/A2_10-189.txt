@@ -1,0 +1,24 @@
+# A2 장애 유형 | /about/type | 390x971
+I Step Header(Step=0) | 390x101 | "글씨 크게" "화면 읽어 주기" "나에 대해 · 질문 2/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x345
+ I Speech Bubble | 342x147 | "어떤 장애가 있으세요?\n여러 개 모두 골라도 돼요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x525 | fill bg/surface
+ F "Quick Answers" | H gap8 pad0,0,0,0 wrap | 358x347
+  I Choice Chip(State=Default) | 102x51 | "지체장애"
+  I Choice Chip(State=Default) | 116x51 | "뇌병변장애"
+  I Choice Chip(State=Selected) | 129x52 | "시각장애"
+  I Choice Chip(State=Default) | 102x51 | "청각장애"
+  I Choice Chip(State=Default) | 102x51 | "언어장애"
+  I Choice Chip(State=Default) | 102x51 | "지적장애"
+  I Choice Chip(State=Default) | 116x51 | "자폐성장애"
+  I Choice Chip(State=Default) | 102x51 | "정신장애"
+  I Choice Chip(State=Default) | 102x51 | "신장장애"
+  I Choice Chip(State=Default) | 102x51 | "심장장애"
+  I Choice Chip(State=Default) | 116x51 | "호흡기장애"
+  I Choice Chip(State=Default) | 87x51 | "간장애"
+  I Choice Chip(State=Default) | 102x51 | "안면장애"
+  I Choice Chip(State=Default) | 140x51 | "장루·요루장애"
+  I Choice Chip(State=Default) | 116x51 | "뇌전증장애"
+ I Voice Button | 358x52 | "말로 답하기"
+ I Button(Type=Primary) | 358x60 | "다음"

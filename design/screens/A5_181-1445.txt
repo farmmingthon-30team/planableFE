@@ -1,0 +1,26 @@
+# A5 바우처 수급 자격 · 활동지원 없이 주간활동만 | /info/benefit | 390x1095
+I Step Header(Step=1) | 390x117 | "글씨 크게" "화면 읽어 주기" "1 / 6 정보 입력 · 질문 1/4"
+F "Stage" | V gap12 pad16,24,20,24 | 390x345
+ I Speech Bubble | 342x147 | "이용 자격이 있는 바우처를\n모두 선택해 주세요." "소리로 듣기"
+ I Mascot(Mood=question) | 150x150
+F "Answer Panel" | V gap12 pad18,16,24,16 | 390x633 | fill bg/surface
+ F "바우처 선택 · 복수 가능" | V gap10 pad0,0,0,0 | 358x329
+  T "수급 자격이 있는 바우처" | Body/18 Bold | text/primary
+  T "현재 이용하지 않아도 자격이 있으면 선택해 주세요." | Caption/14 Regular | text/secondary
+  F "보유 바우처 · 주간활동과 방과후활동 중 하나만 선택" | H gap8 pad0,0,0,0 wrap | 358x170
+   I Choice Chip(State=Default) | 149x51 | "장애인 활동지원"
+   I Choice Chip(State=Default) | 146x51 | "발달재활서비스"
+   I Choice Chip(State=Selected) | 205x52 | "발달장애인 주간활동"
+   I Choice Chip(State=Default) | 240x51 | "청소년 발달장애인 방과후활동"
+  T "주간활동과 방과후활동은 둘 중 하나만 선택할 수 있습니다." | Caption/14 Regular | text/secondary
+  F "선택 항목" | H gap8 pad0,0,0,0 wrap | 358x51
+   I Choice Chip(State=Default) | 105x51 | "해당 없음"
+   I Choice Chip(State=Default) | 182x51 | "자격을 잘 모르겠어요"
+ F "Select / 주간활동 유형" | V gap6 pad0,0,0,0 | 358x82
+  T "주간활동 유형" | Label/16 Medium | text/secondary
+  F "Box" | H gap0 pad0,16,0,16 | 358x52 | fill bg/surface stroke border/default 1.5 r14
+   T "기본형 · 월 132시간" | Body/18 Regular | text/primary
+   T "▾" | Body/18 Regular | text/secondary
+ T "확장형(월 176시간)을 고르면 활동지원이 22시간 줄어듭니다." | Caption/14 Regular | text/secondary
+ I Voice Button | 358x52 | "말로 답하기"
+ I Button(Type=Primary) | 358x60 | "다음"

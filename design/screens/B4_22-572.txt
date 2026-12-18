@@ -1,0 +1,121 @@
+# B4 세부 계획 · 무엇을, 어디서, 얼마에 | /result/detail | 390x2849
+I Step Header(Step=4) | 390x117 | "글씨 크게" "화면 읽어 주기" "4 / 6 세부 계획"
+F "Guide" | V gap2 pad10,24,12,24 | 390x321
+ I Speech Bubble | 342x147 | "서비스별 예상 비용과\n이용 기관을 확인해 주세요." "소리로 듣기"
+ I Mascot(Mood=next) | 150x150
+F "Sheet" | V gap28 pad24,20,28,20 | 390x2308 | fill bg/surface
+ F "Page Head" | V gap8 pad0,0,0,0 | 350x94
+  T "서비스별 이용계획" | Title/24 Bold | text/primary
+  T "수성구에서 5월부터 10월까지 이용한다고 가정한 예시입니다. 실제 이용료와 다를 수 있습니다." | Body/16 Regular | text/secondary
+ F "Budget" | V gap10 pad0,0,0,0 | 350x280
+  F "Fact / 한 달 예산" | H gap12 pad0,0,0,0 | 350x28
+   T "월 전환액 (10%)" | Body/16 Regular | text/secondary
+   T "46만 6,500원" | Body/18 Bold | text/primary
+  F "Fact / 매달 쓰는 돈" | H gap12 pad0,0,0,0 | 350x28
+   T "월 예상 지출" | Body/16 Regular | text/secondary
+   T "24만 원" | Body/18 Bold | brand/primary
+  F "Fact / 안 쓰고 남는 돈" | H gap12 pad0,0,0,0 | 350x28
+   T "5월 말 예상 잔액" | Body/16 Regular | text/secondary
+   T "22만 6,500원" | Body/18 Bold | text/primary
+  F "Stacked bar" | H gap2 pad0,0,0,0 | 350x34 | fill bg/track r10
+   F "Segment / 마음 상담" | H gap0 pad0,0,0,0 | 90x34 | fill brand/primary
+    T "💬" | 16/Bold | #000000
+   F "Segment / 수영" | H gap0 pad0,0,0,0 | 60x34 | fill brand/lavender
+    T "🏊" | 16/Bold | #000000
+   F "Segment / 이동 지원(콜택시·택시)" | H gap0 pad0,0,0,0 | 30x34 | fill brand/pink
+    T "🚕" | 16/Bold | #000000
+  F "Legend" | V gap6 pad0,0,0,0 | 350x122
+   F "Legend / 💬 마음 상담" | H gap8 pad0,0,0,0 | 350x26
+    S ellipse "Ellipse" | 10x10 | fill brand/primary
+    T "💬 마음 상담" | 16/ | text/primary
+    T "25.7%" | Body/16 Bold | text/primary
+   F "Legend / 🏊 수영" | H gap8 pad0,0,0,0 | 350x26
+    S ellipse "Ellipse" | 10x10 | fill brand/lavender
+    T "🏊 수영" | 16/ | text/primary
+    T "17.1%" | Body/16 Bold | text/primary
+   F "Legend / 🚕 이동 지원(콜택시·택시)" | H gap8 pad0,0,0,0 | 350x26
+    S ellipse "Ellipse" | 10x10 | fill brand/pink
+    T "🚕 이동 지원(콜택시·택시)" | 16/ | text/primary
+    T "8.6%" | Body/16 Bold | text/primary
+   F "Legend / 예상 잔액" | H gap8 pad0,0,0,0 | 350x26
+    S ellipse "Ellipse" | 10x10 | fill bg/track
+    T "5월 말 예상 잔액" | Body/16 Regular | text/primary
+    T "48.6%" | Body/16 Bold | text/primary
+ F "사업 기간 내 잔액 이월" | V gap8 pad0,0,0,0 | 350x184
+  T "6월에 사용할 수 있는 예산" | Body/18 Bold | text/primary
+  F "5월에서 넘어온 금액" | H gap12 pad0,0,0,0 | 350x28
+   T "5월에서 넘어온 금액" | Body/16 Regular | text/secondary
+   T "22만 6,500원" | Body/18 Bold | brand/primary
+  F "6월 전환액" | H gap12 pad0,0,0,0 | 350x28
+   T "6월 전환액" | Body/16 Regular | text/secondary
+   T "46만 6,500원" | Body/18 Bold | brand/primary
+  F "6월 이용 가능액" | H gap12 pad0,0,0,0 | 350x28
+   T "6월 이용 가능액" | Body/16 Regular | text/secondary
+   T "69만 3,000원" | Body/18 Bold | text/primary
+  T "사업 기간에 남은 예산은 다음 달로 자동 이월됩니다. 이후 달의 예산을 미리 쓸 수는 없습니다." | Caption/14 Regular | text/secondary
+ F "선결제와 정산 안내" | V gap4 pad14,16,14,16 | 350x160 | fill bg/base r14
+  T "결제와 정산은 어떻게 하나요?" | Body/16 Bold | text/primary
+  T "이용계획에 합의한 뒤 비용을 먼저 결제하고 영수증을 제출합니다. 확인을 거쳐 인정된 금액만 정산됩니다. 사용 가능한 예산을 넘는 금액은 직접 부담합니다." | Body/16 Regular | text/primary
+ F "20만 원 결제 시 본인 부담 예시 보기" | H gap8 pad14,0,14,0 | 350x56
+  T "20만 원 결제 시 본인 부담 예시 보기" | Body/16 Bold | text/primary
+  T "›" | Heading/20 Bold | text/secondary
+ F "Items" | V gap0 pad0,0,0,0 | 350x1222
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Item / 마음 상담" | V gap10 pad20,0,20,0 | 350x336
+   F "head" | H gap10 pad0,0,0,0 | 350x30
+    F "Icon" | H gap0 pad0,0,0,0 | 30x30 | fill brand/primary r15
+     T "💬" | 15/Bold | #000000
+    T "마음 상담" | Heading/20 Bold | text/primary
+   F "Price" | H gap8 pad0,0,0,0 | 350x34
+    T "월 12만 원" | Title/24 Bold | brand/primary
+    F "Tag / 가정 금액" | H gap0 pad2,8,2,8 | 69x22 | fill #ffffff stroke status/loss 1 r8
+     T "가정 금액" | 13/Bold | status/loss
+   T "상담을 받고 싶다는 요청을 반영했습니다." | Body/16 Regular | text/primary
+   T "월 2회, 회당 6만 원으로 계산했습니다." | Caption/14 Regular | text/secondary
+   F "Place" | V gap4 pad12,14,12,14 | 350x146 | fill bg/base r14
+    T "상담 문의 기관" | Caption/14 Regular | text/secondary
+    T "대구장애인종합복지관" | Body/16 Bold | text/primary
+    T "상담 가능 여부와 이용료는 확인이 필요합니다." | Body/16 Regular | text/primary
+    T "출처: 사회복지시설정보 (공공데이터포털 15001848) · 2026-12-16 확인" | Caption/14 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Item / 운동 (헬스·수영)" | V gap10 pad20,0,20,0 | 350x494
+   F "head" | H gap10 pad0,0,0,0 | 350x30
+    F "Icon" | H gap0 pad0,0,0,0 | 30x30 | fill brand/lavender r15
+     T "🏊" | 15/Bold | #000000
+    T "수영" | Heading/20 Bold | text/primary
+   F "Price" | H gap8 pad0,0,0,0 | 350x34
+    T "월 8만 원" | Title/24 Bold | brand/primary
+    F "Tag / 가정 금액" | H gap0 pad2,8,2,8 | 69x22 | fill #ffffff stroke status/loss 1 r8
+     T "가정 금액" | 13/Bold | status/loss
+   T "수영을 배우고 싶다는 요청을 반영했습니다." | Body/16 Regular | text/primary
+   T "월 수강료는 8만 원으로 가정했습니다." | Caption/14 Regular | text/secondary
+   F "Callout" | V gap4 pad14,16,14,16 | 350x134 | fill status/loss-soft r14
+    T "수영장 정보 확인 필요" | Body/16 Bold | status/loss
+    T "수성구 자료에서 이용 가능한 수영장을 확인하지 못했습니다. 가까운 수영장은 담당자와 함께 확인해 주세요." | Body/16 Regular | text/primary
+   F "Callout / 먼저 알아볼 제도" | V gap4 pad14,16,14,16 | 350x160 | fill status/loss-soft r14
+    T "먼저 알아볼 제도: 장애인스포츠강좌이용권" | Body/16 Bold | status/loss
+    T "운동 비용을 다른 예산으로 먼저 지원받을 수 있습니다.\n대상: 만 12~64세 등록장애인 · 신청: 주민센터 또는 온라인" | Body/16 Regular | text/primary
+  S rectangle "divider" | 350x1 | fill border/default
+  F "Item / 이동 지원 (콜택시·택시)" | V gap10 pad20,0,20,0 | 350x388
+   F "head" | H gap10 pad0,0,0,0 | 350x30
+    F "Icon" | H gap0 pad0,0,0,0 | 30x30 | fill brand/pink r15
+     T "🚕" | 15/Bold | #000000
+    T "이동 지원 (콜택시·택시)" | Heading/20 Bold | text/primary
+   T "월 4만 원" | Title/24 Bold | brand/primary
+   T "혼자 이동하기 어렵다는 의견을 반영해 상담실과 수영장까지의 교통비를 포함했습니다." | Body/16 Regular | text/primary
+   T "월 교통비는 4만 원으로 가정했습니다." | Caption/14 Regular | text/secondary
+   F "Place" | V gap4 pad12,14,12,14 | 350x172 | fill bg/base r14
+    T "이동 지원 문의 기관" | Caption/14 Regular | text/secondary
+    T "대구공공시설관리공단 이동지원센터" | Body/16 Bold | text/primary
+    T "기본요금 1,000원(3km 이내) · km당 300원 · 한 번에 최대 4,500원" | Body/16 Regular | text/primary
+    T "출처: 교통약자 이동지원 현황 (공공데이터포털 15140825) · 2026-12-16 확인" | Caption/14 Regular | text/secondary
+  S rectangle "divider" | 350x1 | fill border/default
+ F "물건 확인" | V gap12 pad0,0,0,0 | 350x92
+  T "🛒 사고 싶은 물건이 있나요?" | 18/Bold | text/primary
+  F "form" | H gap8 pad0,0,0,0 | 350x52
+   F "Input" | H gap0 pad0,16,0,16 | 270x52 | fill #ffffff stroke border/default 1.5 r14
+    T "예: 태블릿, 수영장, 에어컨" | Body/16 Regular | text/secondary
+   I Button(Type=Primary) | 72x52 | "확인"
+F "Footer" | H gap10 pad14,16,28,16 | 390x103 | fill bg/surface stroke border/default
+ I Button(Type=Secondary) | 118x60 | "이전"
+ I Button(Type=Primary) | 230x60 | "다음: 시뮬레이션"

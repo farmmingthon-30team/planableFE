@@ -1,0 +1,15 @@
+# A0 시작 | / | 390x844
+I Step Header(Step=0) | 390x101 | "글씨 크게" "화면 읽어 주기" "Plan-Able"
+F "Stage" | V gap12 pad16,24,20,24 | 390x377
+ I Speech Bubble | 342x179 | "안녕하세요, 귀담이예요.\n필요한 지원을 알려 주시면\n개인예산 계획을 함께 세워요." "소리로 듣기"
+ I Mascot(Mood=hello) | 150x150
+F "Answer Panel" | V gap16 pad24,16,28,16 | 390x298 | fill bg/surface
+ T "누가 입력하시나요?" | 20/Bold | text/primary
+ F "Entered by" | H gap8 pad0,0,0,0 wrap | 358x52
+  I Choice Chip(State=Selected) | 100x52 | "본인"
+  I Choice Chip(State=Default) | 152x51 | "가족 또는 지원자"
+ F "Consent" | H gap10 pad0,0,0,0 | 358x22
+  F "Checkbox" | H gap0 pad0,0,0,0 | 22x22 | fill #ffffff stroke border/default 1.5 r6
+  T "서비스 개선을 위한 익명 사용 기록 동의 (선택)" | Caption/14 Regular | text/secondary
+ T "입력한 내용은 저장되지 않습니다." | Caption/14 Regular | text/secondary
+ I Button(Type=Primary) | 358x60 | "시작하기"
