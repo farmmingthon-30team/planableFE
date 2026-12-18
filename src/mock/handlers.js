@@ -406,17 +406,17 @@ export const mockHandlers = {
   },
 
   'POST /eligibility/check': (body) => {
-    const q = String(body?.item_text ?? '').replace(/\s/g, '');
-    if (!q) return fail('INVALID_INPUT', '물건 이름을 적어 주세요.', 'item_text');
+    const q = String(body?.text ?? '').replace(/\s/g, '');
+    if (!q) return fail('INVALID_INPUT', '물건 이름을 적어 주세요.', 'text');
     const m = SPEND_CASES.filter(([item, , purpose]) => { const n = item.replace(/\s/g, ''); return n.includes(q) || q.includes(n.split(':')[0]) || purpose.replace(/\s/g, '').includes(q); })
       .sort((a, b) => a[3] - b[3])[0];
     const verdict = !m ? 'conditional' : m[4] === 'ok' ? 'allowed' : m[4] === 'no' ? 'forbidden' : 'conditional';
-    const message = !m ? `‘${body.item_text}’와 비슷한 사례가 아직 없어요. 왜 필요한지 담당자와 이야기해 보세요.`
+    const message = !m ? `‘${body.text}’와 비슷한 사례가 아직 없어요. 왜 필요한지 담당자와 이야기해 보세요.`
       : verdict === 'allowed' ? `시범사업에서 ‘${m[2]}’ 목적으로 산 사례가 있어요.`
         : verdict === 'forbidden' ? `‘${m[2]}’ 사례는 대부분 인정되지 않았어요.`
           : `‘${m[2]}’ 사례는 이유에 따라 판단이 달랐어요. 담당자 확인이 필요해요.`;
-    return ok({ item: body.item_text, verdict, category: m ? m[1] : 'unknown', message,
-      rule: { rule_id: 'R-CASE-2025', status: 'confirmed', source: { title: '개인예산제 시범사업 지출 쟁점 사례 (2025)' } } });
+    return ok({ title: body.text, verdict, category: m ? m[1] : 'unknown', message,
+      sources: [{ title: '개인예산제 시범사업 지출 쟁점 사례 (2025)' }] });
   },
 
   'POST /report': (body) => {
@@ -454,6 +454,6 @@ export const mockHandlers = {
     });
   },
 
-  'POST /explain': () => ok({ text: null, source: 'template', verified: true, tts_text: null }),
+  'POST /explain': () => ok({ title: null, summary: null, reasons: [], cautions: [] }),
   'POST /easy-text': (body) => ok({ easy_text: body.text, source: 'original', numbers_kept: true }),
 };

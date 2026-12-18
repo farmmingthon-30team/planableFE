@@ -88,13 +88,13 @@ export const api = {
   revise: (input, optionId, { message = null, commands = null }) =>
     post('/plans/revise', { input, option_id: optionId, message, commands }),
   checkItem: (itemText, input, purposeText = '') =>
-    post('/eligibility/check', { item_text: itemText, purpose_text: purposeText, profile: profileOf(input) }),
+    post('/eligibility/check', { text: purposeText ? `${itemText} ${purposeText}` : itemText }),
   // BE는 option_kind·ratio로 받고 sections를 객체로 준다 → 화면이 쓰는 모양(명세 B7)으로 바꿈
   report: async (input, option) => {
     const res = await post('/report', { input, option_id: option.id, option_kind: option.kind, ratio: option.ratio ?? null });
     return USE_MOCK ? res : { ...res, data: toReport(res.data, (await api.options()).data) };
   },
-  explain: (scope, options) => post('/explain', { scope, option_ids: options.map((o) => o.id), options }),
+  explain: (input, optionKind) => post('/explain', { input, option_kind: optionKind }),
 };
 
 function byBenefit(d, benefits) {
