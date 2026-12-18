@@ -23,7 +23,7 @@ export default {
       footer: '<button class="btn" data-act="next">시작하기</button>',
     });
     // 앱 시작 시 1회: AI 사용 가능 여부. 실패해도 AI 없이 진행
-    api.health().then(({ data }) => update((st) => { st.ui.aiAvailable = !!data.llm_available; })).catch(() => {});
+    api.health().then(({ data }) => update((st) => { st.ui.aiAvailable = !!data.ai_available; })).catch(() => {});
 
     v.sheet.addEventListener('change', () => syncOn(v.sheet));
     v.footer.addEventListener('click', (e) => {

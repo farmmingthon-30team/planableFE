@@ -39,6 +39,7 @@ async function request(method, path, body) {
 
 const post = (path, body) => request('POST', path, body);
 const getReq = (path) => request('GET', path);
+const map = (p, fn) => (USE_MOCK ? p : p.then((r) => ({ ...r, data: fn(r.data) })));
 
 // ── 엔드포인트 (프론트개발명세 5절 · Notion 12-19 기준) ──
 const RATIOS = [0, 10, 15, 20];
@@ -49,19 +50,41 @@ export const api = {
 
   // meta: 참조 데이터 → 한 번 받으면 캐시 (staleTime: Infinity)
   options: cached(() => getReq('/meta/options')),
-  benefitTiers: cached(() => getReq('/meta/benefit-tiers')),
+  benefitTiers: cached(() => map(getReq('/meta/benefit-tiers'), (d) => {
+    const tiers = (type) => d.benefits.find((b) => b.type === type)?.tiers ?? [];
+    return {
+      tiers: tiers('activity_support').map((t) => ({ tier: Number(t.tier_key), hours: t.hours, monthly_krw: t.monthly_krw })),
+      others: [
+        { type: 'day_activity', plans: tiers('day_activity').map((t) => ({ plan_type: t.tier_key, hours: t.hours, monthly_krw: t.monthly_krw })) },
+        { type: 'dev_rehab', grades: tiers('dev_rehab').map((t) => ({ income_grade: t.tier_key, voucher_krw: t.monthly_krw })) },
+      ],
+    };
+  })),
   services: cached(() => getReq('/meta/services')),
   glossary: (terms) => getReq(`/meta/glossary?terms=${encodeURIComponent(terms.join(','))}`),
-  regions: (sido) => getReq(`/meta/regions${sido ? `?sido=${encodeURIComponent(sido)}` : ''}`),
+  regions: (sido) => map(getReq(`/meta/regions${sido ? `?sido=${encodeURIComponent(sido)}` : ''}`), (d) => (sido
+    ? { sido, sigungu: d.regions.map((r) => ({ code: r.sigungu_code, name: r.sigungu, pilot: r.is_pilot, program_level: r.program_level })) }
+    : { sido: d.sido_list })),
 
   // 계산
-  budgetPreview: (benefits) => post('/budget/preview', { benefits, ratios: RATIOS }),
+  budgetPreview: (benefits) => (USE_MOCK
+    ? post('/budget/preview', { benefits, ratios: RATIOS })
+    : map(post('/budget/preview', {
+      benefits: benefits.map((b) => ({ type: b.type, tier: b.tier ?? b.plan_type ?? b.income_grade })),
+      ratios: RATIOS.filter((r) => r > 0),
+    }), (d) => byBenefit(d, benefits))),
   parseNeeds: ({ engine, text, input, inputMode, base = null }) =>
     post('/needs/parse', { engine, text, profile: profileOf(input), input_mode: inputMode, base }),
-  planOptions: (input) => post('/plans/options', { input }),
-  planDetail: (input, optionId) => post('/plans/detail', { input, option_id: optionId }),
+  planOptions: (input) => map(post('/plans/options', { input }), (d) => ({
+    ...d, recommended_ratios: input.benefits.map((b) => ({ type: b.type, ratio: b.ratio ?? d.recommended_ratio })),
+  })),
+  planDetail: (input, option) => map(post('/plans/detail', { input, option_id: option.id, option_kind: option.kind }), (d) => ({
+    ...d, items: d.items.map((it) => ({ ...it, resources: it.resources.map((r) => ({ ...r, type: r.resource_type })) })),
+  })),
   simulateRatios: (input, optionKind, targetBenefit) =>
-    post('/simulate/ratios', { input, option_kind: optionKind, target_benefit: targetBenefit, ratios: RATIOS }),
+    map(post('/simulate/ratios', { input, option_kind: optionKind, target_benefit: targetBenefit, ratios: RATIOS }), (d) => ({
+      ...d, rows: d.rows.map((r) => ({ ...r, meets_min_care: r.feasible })),
+    })),
   revise: (input, optionId, { message = null, commands = null }) =>
     post('/plans/revise', { input, option_id: optionId, message, commands }),
   checkItem: (itemText, input, purposeText = '') =>
@@ -69,6 +92,19 @@ export const api = {
   report: (input, optionId) => post('/report', { input, option_id: optionId }),
   explain: (scope, options) => post('/explain', { scope, option_ids: options.map((o) => o.id), options }),
 };
+
+function byBenefit(d, benefits) {
+  const by = d.benefits.map((b, i) => {
+    const mins = b.hourly_rate_krw ? Math.round((b.monthly_benefit_krw / b.hourly_rate_krw) * 60) : null;
+    const rows = [{ ratio: 0, budget_krw: 0, care_minutes_lost: 0 }, ...d.rows.map((r) => r.by_benefit[i])].map((r) => ({
+      ...r, remaining_minutes: mins == null ? null : mins - r.care_minutes_lost, remaining_krw: b.monthly_benefit_krw - r.budget_krw,
+    }));
+    return { type: b.type, tier_status: b.tier_status, base_monthly_krw: b.base_monthly_krw, adjusted_monthly_krw: b.monthly_benefit_krw,
+      deduction_krw: b.base_monthly_krw - b.monthly_benefit_krw, monthly_minutes: mins, rows };
+  });
+  const total = { budget_krw: by.reduce((s, x, i) => s + (x.rows.find((r) => r.ratio === benefits[i].ratio)?.budget_krw ?? 0), 0) };
+  return { by_benefit: by, total };
+}
 
 function cached(fn) {
   let p = null;

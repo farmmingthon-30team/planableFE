@@ -59,7 +59,7 @@ export default {
       if (!data) {
         try {
           ({ data, warnings } = await withLoad(v.sheet, '주변 기관을 찾고 있어요', async () => {
-            try { return await api.planDetail(planInput(), o.id); } catch (e) {
+            try { return await api.planDetail(planInput(), o); } catch (e) {
               if (e.code === 'NOT_FOUND') { await loadOptions(); go('/result/options'); }
               throw e;
             }

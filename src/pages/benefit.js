@@ -125,6 +125,7 @@ export default {
           if (type === 'activity_support') b.tier = d.tierUnknown ? null : Number(d.tier);
           if (type === 'day_activity') b.plan_type = d.plan;
           if (type === 'dev_rehab') b.income_grade = d.grade;
+          if (type === 'after_school') b.tier = 'default';
           // 기준이 그대로면 직접 입력값 유지
           const same = old && old.tier === b.tier && old.plan_type === b.plan_type && old.income_grade === b.income_grade;
           if (same && old.override) b.override = old.override;

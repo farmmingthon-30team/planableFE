@@ -10,7 +10,7 @@ export async function parseAndGo({ text, picked, mode }) {
   const input = get().input;
   const body = text || `${picked.map(domainLabel).join(', ')}에 도움이 필요해요.`;
   const inputMode = mode === 'voice' ? 'voice' : text ? 'text' : 'pick';
-  const { data } = await api.parseNeeds({ engine: 'rule', text: body, input, inputMode });
+  const { data } = await api.parseNeeds({ engine: 'rule', text: body, input, inputMode }).catch(() => ({ data: { needs: [] } }));
 
   update((s) => {
     s.ui.rawNeedText = text;

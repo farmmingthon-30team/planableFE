@@ -5,7 +5,7 @@ Figma 「Plan-Able 대화형 온보딩 UI」의 화면 흐름과 스타일을 �
 ## 실행
 npm install
 npm run dev        # http://localhost:5173
-- 기본은 가짜 응답(mock) 모드. 백엔드 붙일 때: 주소 뒤에 ?mock=0 또는 src/config.js 의 USE_MOCK=false
+- 기본은 백엔드 호출. 가짜 응답(mock)으로 볼 때: 주소 뒤에 ?mock=1
 - /api 요청은 vite.config.js 프록시로 127.0.0.1:8504 에 넘어감
 
 ## 화면 흐름 (Figma 순서)

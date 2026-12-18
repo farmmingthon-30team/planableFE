@@ -41,6 +41,8 @@ export default {
       if (!sim.isConnected) return;
       const { rows, insight } = cache[tab];
       if (!rows?.length) { sim.innerHTML = '<p class="hint">비교할 결과가 없어요.</p>'; return; }
+      const baseMin = get().result.preview?.by_benefit?.find((x) => x.type === b.type)?.monthly_minutes;
+      rows.forEach((r) => { r.remaining_minutes ??= baseMin == null ? null : baseMin - r.care_minutes_lost; });
       if (chosen[tab] == null) chosen[tab] = rows.find((r) => r.current)?.ratio ?? rows.find((r) => r.recommended)?.ratio ?? null;
       const r0 = rows.find((r) => r.ratio === 0);
       const min = b.type === 'activity_support' ? get().input.constraints.min_care_minutes : null;
