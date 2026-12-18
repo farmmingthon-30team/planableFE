@@ -47,13 +47,14 @@ export default {
       const maxLost = Math.max(1, ...rows.map((r) => r.care_minutes_lost_display ?? r.care_minutes_lost ?? 0));
       const sel = rows.find((r) => r.ratio === chosen[tab]);
       const head = !hourly ? `월 ${krw(r0?.remaining_krw ?? r0?.budget_krw)} 기준으로 비교했습니다. 발달재활은 시간이 아니라 이용 금액이 줄어듭니다.`
+        : r0?.remaining_minutes == null ? '급여 구간을 몰라서 지금 이용 시간은 계산하지 않았어요. 일반 시간대 기준으로 비교했습니다.'
         : `현재 월 약 ${minutes(r0?.remaining_minutes)}${min != null ? ` 중 ${minutes(min)}이 필요합니다` : '입니다'}. 일반 시간대 기준으로 비교했습니다.`;
       sim.innerHTML = `
         <h2 class="title" style="margin-top:${tabs ? '16px' : 0}">전환 후 ${esc(name)} ${hourly ? '시간' : '이용 금액'}</h2>
         <p class="sub">${head}</p>
         <div role="radiogroup" aria-label="옮길 비율">${rows.map((r) => ratioRow(r, { selected: r.ratio === chosen[tab], maxLost, hourly, needMin: min, baseMinutes: r0?.remaining_minutes, name })).join('')}</div>
         ${insight ? `<div class="callout soft">
-          ${sel && sel.ratio > 0 ? `<p><strong class="green">${sel.ratio}% 전환 시 월 약 ${hourly ? minutes(sel.remaining_minutes) : krw(sel.remaining_krw)} 유지</strong></p>` : ''}
+          ${sel?.ratio > 0 && (hourly ? sel.remaining_minutes : sel.remaining_krw) != null ? `<p><strong class="green">${sel.ratio}% 전환 시 월 약 ${hourly ? minutes(sel.remaining_minutes) : krw(sel.remaining_krw)} 유지</strong></p>` : ''}
           <p>${esc(insight.text)}</p>
           ${hourly ? `<p>실제 지출이 월 ${krw(o.monthly_cost_krw)}이어도 줄어드는 시간은 전환액을 기준으로 계산합니다.</p>` : ''}</div>` : ''}`;
       // 필수 시간 미달은 고를 수 없음
