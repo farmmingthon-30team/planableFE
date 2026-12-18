@@ -3,7 +3,7 @@
 // 명세에 없는 필드는 `// 명세 밖` 표시 → NOTES.md 「백엔드에 필요한 것」.
 //
 // 상태 확인용 주소 플래그 (?mock=1과 함께):
-//   &ai=1        health.llm_available = true (B2 AI 비교 알림)
+//   &ai=1        health.ai_available = true (B2 AI 비교 알림)
 //   &fail=<경로>  그 경로만 서버 오류 (예: &fail=simulate)
 import { REGIONS, PILOT, SPEND_CASES } from './data.js';
 
@@ -252,7 +252,7 @@ const routeFails = (name) => flags.get('fail') === name;
 const SERVER_DOWN = () => fail('NETWORK', '서버에 연결하지 못했어요. 잠시 뒤 다시 해 주세요.');
 
 export const mockHandlers = {
-  'GET /health': () => ok({ status: 'ok', llm_available: flags.get('ai') === '1', llm_model: null, engine_version: '2.1.0', data_version: '2026-12-16', pilot_regions: [...PILOT] }),
+  'GET /health': () => ok({ status: 'ok', ai_available: flags.get('ai') === '1', llm_model: null, engine_version: '2.1.0', data_version: '2026-12-16', pilot_regions: [...PILOT] }),
 
   'GET /meta/options': () => ok({
     age_groups: [
