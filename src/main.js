@@ -39,8 +39,10 @@ export const go = (path) => { location.hash = '#' + path; };
 
 const app = document.getElementById('app');
 let cleanup = null;
+let seq = 0;
 
 async function render() {
+  const n = ++seq;
   const path = location.hash.slice(1) || '/';
   const page = routes[path] ?? routes['/'];
   const redirect = page.guard?.();
@@ -49,7 +51,9 @@ async function render() {
   cleanup?.();
   cleanup = null;
   app.innerHTML = '';
-  cleanup = (await page.render(app)) ?? null;
+  const done = (await page.render(app)) ?? null;
+  if (n !== seq) return;
+  cleanup = done;
   document.title = `${page.title ?? '플랜에이블'} - 플랜에이블`;
 
   const h1 = app.querySelector('h1');

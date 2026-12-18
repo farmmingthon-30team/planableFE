@@ -22,6 +22,7 @@ export default {
     let expanded = false;
     let usedVoice = false;
     const domains = (await api.options().catch(() => null))?.data.domains ?? DOMAINS;
+    if (location.hash !== '#/info/needs') return;
 
     const textMode = (initial, fromVoice = false) => {
       handle?.stop(); handle = null;
