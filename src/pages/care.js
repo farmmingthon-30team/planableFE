@@ -30,7 +30,8 @@ export default {
     const availH = availMin == null ? null : Math.round(availMin / 60);
     const c = get().input.constraints;
     let unknown = c.min_care_minutes == null && get().ui.careUnknown === true;
-    let hours = c.min_care_minutes != null ? Math.round(c.min_care_minutes / 60) : availH != null ? Math.floor(availH * 0.85) : 100;
+    const left20 = preview.by_benefit.find((b) => b.type === 'activity_support')?.rows?.find((r) => r.ratio === 20)?.remaining_minutes;
+    let hours = c.min_care_minutes != null ? Math.round(c.min_care_minutes / 60) : left20 != null ? Math.floor(left20 / 60) : availH != null ? Math.floor(availH * 0.8) : 100;
 
     v.sheet.innerHTML = `
       <p class="sub">${availH != null ? `현재 이용 가능 시간은 월 약 ${minutes(availMin)}입니다.<br>` : '급여 구간을 몰라서 이용 가능 시간은 계산하지 않았어요.<br>'}식사·외출 등 꼭 필요한 도움을 합산해 주세요.</p>
