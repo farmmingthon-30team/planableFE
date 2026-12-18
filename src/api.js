@@ -39,7 +39,6 @@ async function request(method, path, body) {
 
 const post = (path, body) => request('POST', path, body);
 const getReq = (path) => request('GET', path);
-// 서버 응답을 화면이 쓰는 모양으로 (mock은 이미 그 모양)
 const map = (p, fn) => (USE_MOCK ? p : p.then((r) => ({ ...r, data: fn(r.data) })));
 
 // ── 엔드포인트 (프론트개발명세 5절 · Notion 12-19 기준) ──
@@ -68,7 +67,12 @@ export const api = {
     : { sido: d.sido_list })),
 
   // 계산
-  budgetPreview: (benefits) => post('/budget/preview', { benefits, ratios: RATIOS }),
+  budgetPreview: (benefits) => (USE_MOCK
+    ? post('/budget/preview', { benefits, ratios: RATIOS })
+    : map(post('/budget/preview', {
+      benefits: benefits.map((b) => ({ type: b.type, tier: b.tier ?? b.plan_type ?? b.income_grade })),
+      ratios: RATIOS.filter((r) => r > 0),
+    }), (d) => byBenefit(d, benefits))),
   parseNeeds: ({ engine, text, input, inputMode, base = null }) =>
     post('/needs/parse', { engine, text, profile: profileOf(input), input_mode: inputMode, base }),
   planOptions: (input) => post('/plans/options', { input }),
@@ -82,6 +86,19 @@ export const api = {
   report: (input, optionId) => post('/report', { input, option_id: optionId }),
   explain: (scope, options) => post('/explain', { scope, option_ids: options.map((o) => o.id), options }),
 };
+
+function byBenefit(d, benefits) {
+  const by = d.benefits.map((b, i) => {
+    const mins = b.hourly_rate_krw ? Math.round((b.monthly_benefit_krw / b.hourly_rate_krw) * 60) : null;
+    const rows = [{ ratio: 0, budget_krw: 0, care_minutes_lost: 0 }, ...d.rows.map((r) => r.by_benefit[i])].map((r) => ({
+      ...r, remaining_minutes: mins == null ? null : mins - r.care_minutes_lost, remaining_krw: b.monthly_benefit_krw - r.budget_krw,
+    }));
+    return { type: b.type, tier_status: b.tier_status, base_monthly_krw: b.base_monthly_krw, adjusted_monthly_krw: b.monthly_benefit_krw,
+      deduction_krw: b.base_monthly_krw - b.monthly_benefit_krw, monthly_minutes: mins, rows };
+  });
+  const total = { budget_krw: by.reduce((s, x, i) => s + (x.rows.find((r) => r.ratio === benefits[i].ratio)?.budget_krw ?? 0), 0) };
+  return { by_benefit: by, total };
+}
 
 function cached(fn) {
   let p = null;
