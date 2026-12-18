@@ -263,7 +263,7 @@ summary { cursor: pointer; font-size: .85rem; font-weight: 700; color: var(--gre
 .link-row[aria-expanded="true"]::after { transform: rotate(90deg); }
 
 /* 아래 시트 */
-.dim { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
 .bsheet { width: 100%; max-width: 430px; background: #fff; border-radius: 20px 20px 0 0; padding: 22px 16px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 14px; max-height: 90dvh; overflow-y: auto; }
 .bsheet h2 { margin: 0; font-size: 1.25rem; }
 .bsheet p { margin: 0; }
@@ -351,7 +351,7 @@ summary { cursor: pointer; font-size: .85rem; font-weight: 700; color: var(--gre
 @media print {
   body { background: #fff; }
   .sheet { padding: 0; }
-  .no-print, .dim { display: none !important; }
+  .no-print, .backdrop { display: none !important; }
   .doc-sec { break-inside: avoid; }
 }
 

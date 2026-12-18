@@ -62,7 +62,7 @@ export function price(p) {
 export function openSheet(html, { label }) {
   const prev = document.activeElement;
   const dim = document.createElement('div');
-  dim.className = 'dim';
+  dim.className = 'backdrop';
   dim.innerHTML = `<div class="bsheet" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div>`;
   document.body.appendChild(dim);
   const sheet = dim.firstElementChild;
